@@ -69,9 +69,9 @@ export function AdminCustomersPage() {
             </select>
           </FilterToolbar>
 
-          <div className="overflow-x-auto rounded-[22px] border border-slate-100">
+          <div className="overflow-x-auto rounded-2xl border border-slate-100">
             <table className="min-w-[820px] w-full divide-y divide-slate-100 text-left text-sm">
-              <thead className="bg-slate-50 text-xs font-bold uppercase tracking-[0.22em] text-slate-500">
+              <thead className="bg-slate-50 text-xs font-bold text-slate-500">
                 <tr>
                   <th className="px-4 py-3">Customer</th>
                   <th className="px-4 py-3">Contact</th>

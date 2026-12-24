@@ -9,7 +9,7 @@ import { getApiErrorMessage } from "../utils/apiError.js";
 
 function CategoryCard({ category }) {
   return (
-    <article className="overflow-hidden rounded-[22px] border border-slate-100 bg-white shadow-sm">
+    <article className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
       <div className="relative aspect-[16/8] bg-brand-50">
         {category.image ? (
           <img src={category.image} alt={category.name} className="h-full w-full object-cover" />
@@ -72,7 +72,7 @@ export function CategoriesPage() {
 
   return (
     <section className="space-y-6">
-      <div className="section-shell overflow-hidden bg-[linear-gradient(135deg,rgba(255,255,255,0.96)_0%,rgba(255,240,234,0.98)_100%)]">
+      <div className="section-shell overflow-hidden bg-white">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
             <p className="brand-kicker">Categories</p>
@@ -93,18 +93,18 @@ export function CategoriesPage() {
           </div>
         </div>
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-[20px] bg-white/85 p-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">Visible categories</p>
+          <div className="rounded-2xl bg-white/85 p-4">
+            <p className="text-xs font-semibold text-slate-500">Visible categories</p>
             <p className="mt-2 text-2xl font-bold text-slate-900">{activeCategories.length}</p>
           </div>
-          <div className="rounded-[20px] bg-white/85 p-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">Catalog context</p>
+          <div className="rounded-2xl bg-white/85 p-4">
+            <p className="text-xs font-semibold text-slate-500">Catalog context</p>
             <p className="mt-2 text-2xl font-bold text-slate-900">
               {activeCategories.reduce((sum, category) => sum + Number(category.productCount || 0), 0)}
             </p>
           </div>
-          <div className="rounded-[20px] bg-white/85 p-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">Access mode</p>
+          <div className="rounded-2xl bg-white/85 p-4">
+            <p className="text-xs font-semibold text-slate-500">Access mode</p>
             <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-700">
               <ShieldCheck className="h-4 w-4" />
               Read only
@@ -134,7 +134,7 @@ export function CategoriesPage() {
       )}
 
       {user?.role === "STAFF" ? (
-        <div className="rounded-[22px] border border-amber-100 bg-amber-50 px-5 py-4 text-sm text-amber-800">
+        <div className="rounded-2xl border border-amber-100 bg-amber-50 px-5 py-4 text-sm text-amber-800">
           <div className="flex items-start gap-3">
             <FolderOpen className="mt-0.5 h-5 w-5 shrink-0" />
             <p>

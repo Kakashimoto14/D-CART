@@ -24,7 +24,7 @@ export function getOrderStatusMessage(status) {
 export function OrderTimeline({ status, compact = false }) {
   if (status === "CANCELLED") {
     return (
-      <div className="rounded-[20px] border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+      <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
         {getOrderStatusMessage(status)}
       </div>
     );
@@ -33,41 +33,40 @@ export function OrderTimeline({ status, compact = false }) {
   const currentIndex = ORDER_STEPS.findIndex((step) => step.key === status);
 
   return (
-    <div className={compact ? "space-y-3" : "space-y-4"}>
-      <div className={`grid gap-3 ${compact ? "grid-cols-3" : "grid-cols-2 md:grid-cols-3"}`}>
+    <div className={compact ? "mt-4" : "mt-5"}>
+      <p className="font-semibold text-ink">{getOrderStatusMessage(status)}</p>
+      <ol className="mt-4">
         {ORDER_STEPS.map((step, index) => {
           const isDone = currentIndex >= index;
           const isCurrent = currentIndex === index;
+          const isLast = index === ORDER_STEPS.length - 1;
 
           return (
-            <div
+            <li
               key={step.key}
-              className={`rounded-[20px] border px-4 py-3 ${
-                isDone
-                  ? "border-brand-200 bg-brand-50"
-                  : "border-slate-200 bg-white"
-              }`}
+              aria-current={isCurrent ? "step" : undefined}
+              className={`relative flex gap-3 ${isLast ? "" : compact ? "pb-3" : "pb-5"}`}
             >
-              <div className="flex items-center gap-3">
+              {isLast ? null : (
                 <span
-                  className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ${
-                    isDone ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-500"
-                  }`}
-                >
-                  {index + 1}
-                </span>
-                <div>
-                  <p className="text-sm font-semibold text-slate-900">{step.label}</p>
-                  <p className="text-xs text-slate-500">
-                    {isCurrent ? "Current step" : isDone ? "Done" : "Waiting"}
-                  </p>
-                </div>
-              </div>
-            </div>
+                  aria-hidden="true"
+                  className={`absolute left-[7px] top-3 h-full w-0.5 ${currentIndex > index ? "bg-brand-500" : "bg-slate-300"}`}
+                />
+              )}
+              <span
+                aria-hidden="true"
+                className={`relative mt-0.5 h-4 w-4 shrink-0 rounded-full border-2 ${
+                  isCurrent ? "border-ink bg-tag" : isDone ? "border-brand-500 bg-brand-500" : "border-slate-400 bg-white"
+                }`}
+              />
+              <span className={`text-sm leading-5 ${isCurrent ? "font-bold text-ink" : isDone ? "font-medium text-ink" : "text-slate-600"}`}>
+                {step.label}
+                {isDone && !isCurrent ? <span className="sr-only"> (done)</span> : null}
+              </span>
+            </li>
           );
         })}
-      </div>
-      <p className="text-sm text-slate-500">{getOrderStatusMessage(status)}</p>
+      </ol>
     </div>
   );
 }

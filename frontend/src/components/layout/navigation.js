@@ -3,14 +3,11 @@ import {
   Boxes,
   ChartColumn,
   ClipboardList,
-  House,
   LayoutDashboard,
   Package,
   Settings,
   ShoppingBasket,
-  ShoppingCart,
   Truck,
-  UserRound,
   Users
 } from "lucide-react";
 
@@ -31,14 +28,6 @@ export const staffNavigation = [
   { to: "/picker", label: "Fulfillment", icon: ClipboardList },
   { to: "/categories", label: "Categories", icon: Boxes },
   { to: "/picker/catalog", label: "Catalog", icon: Package }
-];
-
-export const customerNavigation = [
-  { to: "/home", label: "Home", icon: House },
-  { to: "/products", label: "Shop", icon: ShoppingBasket },
-  { to: "/cart", label: "Cart", icon: ShoppingCart },
-  { to: "/orders", label: "Orders", icon: ClipboardList },
-  { to: "/account", label: "Account", icon: UserRound }
 ];
 
 export const routeTitles = {

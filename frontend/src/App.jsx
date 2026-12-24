@@ -1,9 +1,10 @@
 import { lazy, Suspense } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AppShell } from "./components/layout/AppShell.jsx";
 import { LoadingState } from "./components/common/LoadingState.jsx";
 import { useAuth } from "./hooks/useAuth.js";
-import { ProtectedRoute } from "./routes/ProtectedRoute.jsx";
+import { CustomerShell } from "./components/layout/CustomerShell.jsx";
+import { getPostLoginRoute, ProtectedRoute, StorefrontRoute } from "./routes/ProtectedRoute.jsx";
 
 const AdminInventoryPage = lazy(() => import("./pages/AdminInventoryPage.jsx").then((module) => ({ default: module.AdminInventoryPage })));
 const AdminCategoriesPage = lazy(() => import("./pages/AdminCategoriesPage.jsx").then((module) => ({ default: module.AdminCategoriesPage })));
@@ -35,11 +36,10 @@ const ResetPasswordPage = lazy(() => import("./pages/ResetPasswordPage.jsx").the
 
 function PublicOnlyRoute({ children }) {
   const { isAuthenticated, user } = useAuth();
+  const location = useLocation();
 
   if (isAuthenticated) {
-    if (user?.role === "ADMIN") return <Navigate to="/admin" replace />;
-    if (user?.role === "STAFF") return <Navigate to="/picker" replace />;
-    return <Navigate to="/home" replace />;
+    return <Navigate to={getPostLoginRoute(user, location.state?.from)} replace />;
   }
 
   return children;
@@ -60,7 +60,7 @@ function RoleHomeRedirect() {
 }
 
 function RouteLoader({ children }) {
-  return <Suspense fallback={<LoadingState label="Loading workspace..." />}>{children}</Suspense>;
+  return <Suspense fallback={<LoadingState label="Loading..." />}>{children}</Suspense>;
 }
 
 export default function App() {
@@ -107,47 +107,18 @@ export default function App() {
         }
       />
 
+      <Route path="/" element={<RoleHomeRedirect />} />
+
       <Route
         element={
-          <ProtectedRoute>
-            <AppShell />
-          </ProtectedRoute>
+          <StorefrontRoute>
+            <CustomerShell />
+          </StorefrontRoute>
         }
       >
-        <Route path="/" element={<RoleHomeRedirect />} />
-        <Route path="/payment/success" element={<RouteLoader><PaymentSuccessPage /></RouteLoader>} />
-        <Route path="/payment/cancelled" element={<RouteLoader><PaymentCancelledPage /></RouteLoader>} />
-
-        <Route
-          path="/home"
-          element={
-            <ProtectedRoute roles={["CUSTOMER"]}>
-              <RouteLoader>
-                <HomePage />
-              </RouteLoader>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/products"
-          element={
-            <ProtectedRoute roles={["CUSTOMER"]}>
-              <RouteLoader>
-                <ProductsPage />
-              </RouteLoader>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/cart"
-          element={
-            <ProtectedRoute roles={["CUSTOMER"]}>
-              <RouteLoader>
-                <CartPage />
-              </RouteLoader>
-            </ProtectedRoute>
-          }
-        />
+        <Route path="/home" element={<RouteLoader><HomePage /></RouteLoader>} />
+        <Route path="/products" element={<RouteLoader><ProductsPage /></RouteLoader>} />
+        <Route path="/cart" element={<RouteLoader><CartPage /></RouteLoader>} />
         <Route
           path="/checkout"
           element={
@@ -188,12 +159,26 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+        <Route path="/payment/success" element={<ProtectedRoute><RouteLoader><PaymentSuccessPage /></RouteLoader></ProtectedRoute>} />
+        <Route path="/payment/cancelled" element={<ProtectedRoute><RouteLoader><PaymentCancelledPage /></RouteLoader></ProtectedRoute>} />
+      </Route>
+
+      <Route
+        element={
+          <ProtectedRoute>
+            <AppShell />
+          </ProtectedRoute>
+        }
+      >
+
         <Route
           path="/categories"
           element={
-            <RouteLoader>
-              <CategoriesPage />
-            </RouteLoader>
+            <ProtectedRoute roles={["STAFF", "ADMIN"]}>
+              <RouteLoader>
+                <CategoriesPage />
+              </RouteLoader>
+            </ProtectedRoute>
           }
         />
         <Route

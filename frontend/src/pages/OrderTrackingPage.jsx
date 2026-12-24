@@ -93,10 +93,10 @@ export function OrderTrackingPage() {
   return (
     <section className="space-y-6">
       <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="panel bg-[linear-gradient(135deg,#0d1b2a_0%,#2b3137_100%)] px-6 py-6 text-white">
+        <div className="panel bg-ink px-6 py-6 text-white">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.26em] text-slate-300">
+              <p className="text-xs font-semibold text-slate-300">
                 Order tracking
               </p>
               <h1 className="mt-2 text-3xl font-bold">Order #{order.id}</h1>
@@ -105,7 +105,7 @@ export function OrderTrackingPage() {
             <StatusBadge status={order.status} />
           </div>
 
-          <div className="mt-6 rounded-[24px] border border-white/10 bg-white/5 px-4 py-4">
+          <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 px-4 py-4">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-sm font-semibold text-white">Payment</p>
@@ -122,9 +122,6 @@ export function OrderTrackingPage() {
         </div>
 
         <div className="panel px-6 py-6">
-          <p className="brand-kicker">
-            Next steps
-          </p>
           <h2 className="mt-2 text-2xl font-bold text-ink">What happens now</h2>
           <OrderTimeline status={order.status} />
         </div>
@@ -147,7 +144,7 @@ export function OrderTrackingPage() {
               {order.items.map((item) => (
                 <div
                   key={item.id}
-                  className="flex items-start justify-between gap-4 rounded-[22px] border border-slate-100 bg-slate-50 px-4 py-4"
+                  className="flex items-start justify-between gap-4 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-4"
                 >
                   <div>
                     <p className="font-semibold text-slate-900">{item.product.name}</p>
@@ -188,8 +185,8 @@ export function OrderTrackingPage() {
             </div>
 
             <div className="mt-5 grid gap-4 md:grid-cols-2">
-              <div className="rounded-[22px] border border-slate-100 bg-slate-50 px-4 py-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Address</p>
+              <div className="rounded-2xl border border-slate-100 bg-slate-50 px-4 py-4">
+                <p className="text-xs font-semibold text-slate-500">Address</p>
                 <p className="mt-2 text-sm leading-6 text-slate-700">
                   {order.delivery?.address || "Awaiting delivery details"}
                 </p>
@@ -209,8 +206,8 @@ export function OrderTrackingPage() {
                   </a>
                 ) : null}
               </div>
-              <div className="rounded-[22px] border border-slate-100 bg-slate-50 px-4 py-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Schedule</p>
+              <div className="rounded-2xl border border-slate-100 bg-slate-50 px-4 py-4">
+                <p className="text-xs font-semibold text-slate-500">Schedule</p>
                 <p className="mt-2 text-sm leading-6 text-slate-700">{slotLabel(order.deliverySlot)}</p>
                 {order.delivery?.estimatedAt ? (
                   <p className="mt-2 text-xs text-slate-500">ETA {formatDateTime(order.delivery.estimatedAt)}</p>
@@ -219,7 +216,7 @@ export function OrderTrackingPage() {
             </div>
 
             {latestAssignment?.rider?.user?.name ? (
-              <div className="mt-4 rounded-[22px] border border-slate-100 bg-slate-50 px-4 py-4 text-sm text-slate-700">
+              <div className="mt-4 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-4 text-sm text-slate-700">
                 <p className="font-semibold text-slate-900">
                   Rider: {latestAssignment.rider.user.name}
                 </p>
@@ -234,9 +231,7 @@ export function OrderTrackingPage() {
 
         <aside className="space-y-6">
           <div className="panel px-6 py-6">
-            <p className="brand-kicker">
-              Summary
-            </p>
+            <h2 className="text-lg font-bold text-ink">Order total</h2>
             <div className="mt-5 space-y-3">
               <div className="flex items-center justify-between text-sm text-slate-500">
                 <span>Subtotal</span>

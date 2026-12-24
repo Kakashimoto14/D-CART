@@ -1,4 +1,4 @@
-import { AlertCircle, ImageIcon, LinkIcon, Pencil, Trash2, Upload, X } from "lucide-react";
+import { AlertCircle, LinkIcon, Pencil, Trash2, Upload, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { categoryApi } from "../api/categoryApi";
 import { productApi } from "../api/productApi";
@@ -12,7 +12,8 @@ import {
 import { LoadingState } from "../components/common/LoadingState";
 import { getApiErrorMessage } from "../utils/apiError";
 import { currency } from "../utils/format";
-import { getCategoryFallbackImage, getProductImageUrl, resolveImageUrl } from "../utils/productImages";
+import { getCategoryFallbackImage, resolveImageUrl } from "../utils/productImages";
+import { ProductImage } from "../components/products/ProductImage.jsx";
 
 const initialForm = {
   id: null,
@@ -28,30 +29,7 @@ const initialForm = {
 };
 
 function AdminProductImage({ product }) {
-  const [imageFailed, setImageFailed] = useState(false);
-  const imageUrl = getProductImageUrl(product, { forceFallback: imageFailed });
-
-  useEffect(() => {
-    setImageFailed(false);
-  }, [product.category?.name, product.image]);
-
-  if (imageUrl) {
-    return (
-      <img
-        src={imageUrl}
-        alt={product.name}
-        className="h-full w-full object-cover"
-        loading="lazy"
-        onError={() => setImageFailed(true)}
-      />
-    );
-  }
-
-  return (
-    <div className="grocery-placeholder flex h-full items-center justify-center">
-      <ImageIcon className="h-8 w-8 text-brand-400" />
-    </div>
-  );
+  return <ProductImage product={product} className="h-full w-full" />;
 }
 
 const isValidImageValue = (value) => {
@@ -140,7 +118,7 @@ function ProductImageField({
   return (
     <FormSection title="Product image" description="Use a trusted image URL or upload a JPG, PNG, or WebP file up to 5MB.">
       <div className="grid gap-4 lg:grid-cols-[180px_1fr]">
-        <div className="overflow-hidden rounded-[18px] border border-slate-200 bg-slate-50">
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
           <div className="aspect-[4/3] bg-white">
             <img
               src={previewImage}
@@ -202,7 +180,7 @@ function ProductImageField({
             </div>
           ) : (
             <div className="space-y-2">
-              <label className="flex cursor-pointer flex-col items-center justify-center rounded-[18px] border border-dashed border-slate-300 bg-white px-4 py-6 text-center transition hover:border-brand-300 hover:bg-brand-50/40">
+              <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-6 text-center transition hover:border-brand-300 hover:bg-brand-50/40">
                 <Upload className="h-6 w-6 text-brand-500" />
                 <span className="mt-2 text-sm font-semibold text-slate-900">
                   {uploading ? "Uploading image..." : "Choose product image"}
@@ -408,7 +386,7 @@ export function AdminProductsPage() {
               {filteredProducts.map((product) => (
                 <div
                   key={product.id}
-                  className="overflow-hidden rounded-[22px] border border-slate-100 bg-white transition hover:-translate-y-0.5 hover:shadow-sm"
+                  className="overflow-hidden rounded-2xl border border-slate-100 bg-white transition hover:shadow-sm"
                 >
                   <div className="grid gap-4 sm:grid-cols-[130px_1fr]">
                     <div className="h-32 bg-brand-50 sm:h-full">
@@ -463,7 +441,7 @@ export function AdminProductsPage() {
                 </div>
               ))}
               {filteredProducts.length === 0 ? (
-                <p className="rounded-[20px] border border-dashed border-slate-200 px-4 py-10 text-center text-sm text-slate-500">
+                <p className="rounded-2xl border border-dashed border-slate-200 px-4 py-10 text-center text-sm text-slate-500">
                   No products found for this search.
                 </p>
               ) : null}

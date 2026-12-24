@@ -1,4 +1,4 @@
-import { ShoppingBasket } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { currency } from "../../utils/format";
 
@@ -8,24 +8,17 @@ export function StickyCartBar({ itemCount, subtotal }) {
   }
 
   return (
-    <div className="fixed inset-x-3 bottom-[4.7rem] z-40 sm:bottom-6 sm:left-auto sm:right-6 sm:w-[360px]">
-      <Link
-        to="/cart"
-        className="flex items-center justify-between rounded-[18px] bg-ink px-4 py-3 text-white shadow-[0_18px_40px_rgba(13,27,42,0.28)] transition hover:-translate-y-0.5"
-      >
-        <span className="flex items-center gap-3">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500">
-            <ShoppingBasket className="h-5 w-5" />
-          </span>
-          <span>
-            <span className="block text-sm font-semibold">
-              {itemCount} {itemCount === 1 ? "item" : "items"} - {currency(subtotal)}
-            </span>
-            <span className="block text-xs text-slate-300">Ready when you are</span>
-          </span>
-        </span>
-        <span className="rounded-full bg-brand-500 px-3 py-2 text-sm font-semibold">Checkout</span>
-      </Link>
-    </div>
+    <Link
+      to="/cart"
+      className="fixed inset-x-3 bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))] z-40 flex min-h-14 items-center justify-between rounded-2xl bg-ink px-4 text-white shadow-lift sm:left-auto sm:right-6 sm:w-80 lg:bottom-6"
+    >
+      <span className="flex items-center gap-3">
+        <span className="rounded bg-tag px-2 py-0.5 text-sm font-bold tabular-nums text-ink">{itemCount}</span>
+        <span className="price text-2xl">{currency(subtotal)}</span>
+      </span>
+      <span className="inline-flex items-center gap-2 text-sm font-bold">
+        View basket <ArrowRight className="h-4 w-4" />
+      </span>
+    </Link>
   );
 }

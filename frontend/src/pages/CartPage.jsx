@@ -1,4 +1,4 @@
-import { AlertCircle, ArrowRight, ShoppingCart } from "lucide-react";
+import { AlertCircle, ShoppingCart } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { CartItemRow } from "../components/cart/CartItemRow";
@@ -8,7 +8,7 @@ import { useCustomer } from "../hooks/useCustomer.js";
 import { currency } from "../utils/format";
 
 export function CartPage() {
-  const { cart, clearCart, isCartReady, removeCartItem, updateCartItem } = useCustomer();
+  const { cart, clearCart, isCartReady, isGuest, removeCartItem, updateCartItem } = useCustomer();
   const [error, setError] = useState("");
   const [isMutating, setIsMutating] = useState(false);
   const unavailableItems = useMemo(
@@ -23,21 +23,21 @@ export function CartPage() {
     try {
       await action();
     } catch (requestError) {
-      setError(requestError.response?.data?.message || "Unable to update cart.");
+      setError(requestError.response?.data?.message || "Your basket did not update. Please try again.");
     } finally {
       setIsMutating(false);
     }
   };
 
   if (!isCartReady) {
-    return <LoadingState label="Loading your cart..." />;
+    return <LoadingState label="Loading your basket..." />;
   }
 
   if (!cart || cart.items.length === 0) {
     return (
       <EmptyState
-        title="Your cart is empty"
-        description="Start adding grocery items to prepare your same-day order."
+        title="Your basket is empty"
+        description="Add a few groceries and they will show up here."
         action={
           <Link to="/products" className="btn-primary">
             Browse products
@@ -50,29 +50,23 @@ export function CartPage() {
   return (
     <section className="grid gap-6 lg:grid-cols-[1.45fr_0.75fr]">
       <div className="space-y-4">
-        <div className="section-shell bg-[linear-gradient(135deg,rgba(255,255,255,0.94)_0%,rgba(255,240,234,0.96)_100%)]">
+        <div>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="brand-kicker">
-                Cart
-              </p>
-              <h2 className="mt-2 text-3xl font-bold text-ink">Review your basket</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-500">
-                Adjust quantities, remove items, and continue when everything looks right.
-              </p>
+              <h1 className="display text-4xl text-ink sm:text-5xl">Your basket</h1>
             </div>
             <button
               type="button"
               onClick={() => applyMutation(() => clearCart())}
-              className="text-sm font-semibold text-rose-600"
+              className="min-h-11 self-start text-sm font-semibold text-rose-700 underline md:self-auto"
             >
-              Clear cart
+              Empty basket
             </button>
           </div>
         </div>
 
         {unavailableItems.length ? (
-          <div className="rounded-[24px] border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-700">
+          <div className="rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-700">
             <div className="flex items-start gap-3">
               <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
               <p>
@@ -108,10 +102,7 @@ export function CartPage() {
               <ShoppingCart className="h-5 w-5" />
             </span>
             <div>
-              <p className="brand-kicker">
-                Summary
-              </p>
-              <p className="text-sm text-slate-500">Your order total before delivery.</p>
+              <h2 className="text-lg font-bold text-ink">Order total</h2>
             </div>
           </div>
 
@@ -130,32 +121,19 @@ export function CartPage() {
             </div>
           </div>
 
+          {isGuest ? (
+            <p className="mt-6 text-sm leading-6 text-slate-700">
+              Next you sign in or create an account. Your basket comes with you.
+            </p>
+          ) : null}
           <Link
             to="/checkout"
-            className={`btn-primary mt-8 w-full ${unavailableItems.length ? "pointer-events-none opacity-60" : ""}`}
+            className={`btn-primary mt-6 w-full ${unavailableItems.length ? "pointer-events-none opacity-60" : ""}`}
           >
             Proceed to checkout
           </Link>
           <Link to="/products" className="btn-secondary mt-3 w-full">
             Continue shopping
-          </Link>
-        </div>
-
-        <div className="fixed inset-x-4 bottom-20 z-40 lg:hidden">
-          <Link
-            to="/checkout"
-            className={`flex items-center justify-between rounded-[24px] bg-ink px-5 py-4 text-white shadow-[0_18px_40px_rgba(13,27,42,0.28)] ${unavailableItems.length ? "pointer-events-none opacity-60" : ""}`}
-          >
-            <span>
-              <span className="block text-xs uppercase tracking-[0.18em] text-slate-300">
-                Ready to place
-              </span>
-              <span className="block text-base font-semibold">{currency(cart.subtotal)}</span>
-            </span>
-            <span className="inline-flex items-center gap-2 text-sm font-semibold">
-              Proceed to checkout
-              <ArrowRight className="h-4 w-4" />
-            </span>
           </Link>
         </div>
       </aside>

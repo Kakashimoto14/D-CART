@@ -220,7 +220,7 @@ export function PickerDashboardPage() {
     <section className="space-y-6">
       <div className="flex flex-col gap-4 rounded-lg bg-white/70 px-6 py-6 backdrop-blur-sm lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+          <p className="text-sm font-semibold text-brand-600">
             Picker
           </p>
           <h2 className="mt-2 text-3xl font-bold text-ink">Order fulfillment</h2>
@@ -230,13 +230,13 @@ export function PickerDashboardPage() {
         </div>
         <div className="flex gap-3">
           <div className="panel px-4 py-3 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Unclaimed</p>
+            <p className="text-xs font-semibold text-slate-400">Unclaimed</p>
             <p className="mt-1 text-2xl font-bold text-amber-600">
               {orders.filter((order) => !order.pickerId).length}
             </p>
           </div>
           <div className="panel px-4 py-3 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">My Orders</p>
+            <p className="text-xs font-semibold text-slate-400">My Orders</p>
             <p className="mt-1 text-2xl font-bold text-brand-600">
               {orders.filter((order) => order.pickerId).length}
             </p>
@@ -254,7 +254,7 @@ export function PickerDashboardPage() {
       {activeDispatch ? (
         <div className="grid gap-6 xl:grid-cols-[1fr_0.95fr]">
           <div className="panel px-6 py-6">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Active delivery
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">
@@ -305,7 +305,7 @@ export function PickerDashboardPage() {
           </div>
 
           <div className="panel px-6 py-6">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Live tracking
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">Update rider location</h3>
@@ -438,7 +438,7 @@ export function PickerDashboardPage() {
 
             {expandedOrder === order.id && order.pickerId ? (
               <div className="mt-5 space-y-3 border-t border-slate-100 pt-5">
-                <h4 className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-600">
+                <h4 className="text-sm font-semibold text-brand-600">
                   Pick list
                 </h4>
 

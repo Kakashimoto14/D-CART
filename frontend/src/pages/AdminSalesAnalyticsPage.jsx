@@ -126,7 +126,7 @@ export function AdminSalesAnalyticsPage() {
 
       <div className="grid gap-6 2xl:grid-cols-[1.15fr_0.85fr]">
         <SectionCard title="Sales by day" description="Daily revenue and order rhythm for the selected range.">
-          <div className="min-h-72 h-80 rounded-[20px] bg-[#fff6ee] p-4">
+          <div className="min-h-72 h-80 rounded-2xl bg-[#eef2f5] p-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={analytics?.salesByDay || []}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#eaded5" />
@@ -142,7 +142,7 @@ export function AdminSalesAnalyticsPage() {
         <SectionCard title="Top-selling products" description="Ranked by fulfilled or requested quantity.">
           <div className="space-y-3">
             {(analytics?.topSellingProducts || []).map((product) => (
-              <div key={product.productId} className="rounded-[18px] bg-slate-50/80 p-4">
+              <div key={product.productId} className="rounded-2xl bg-slate-50/80 p-4">
                 <div className="flex items-center justify-between gap-4">
                   <div>
                     <p className="font-semibold text-slate-900">{product.name}</p>
@@ -163,7 +163,7 @@ export function AdminSalesAnalyticsPage() {
         <SectionCard title="Payment methods" description="Order count and revenue by tender type.">
           <div className="space-y-3">
             {(analytics?.paymentBreakdown || []).map((item) => (
-              <div key={item.paymentMethod} className="flex items-center justify-between rounded-[18px] bg-slate-50/80 p-4">
+              <div key={item.paymentMethod} className="flex items-center justify-between rounded-2xl bg-slate-50/80 p-4">
                 <StatusBadge status={item.paymentMethod} />
                 <span className="text-sm text-slate-600">{item.orders} orders</span>
                 <span className="font-semibold text-slate-900">{currency(item.revenue)}</span>
@@ -175,7 +175,7 @@ export function AdminSalesAnalyticsPage() {
         <SectionCard title="Order statuses" description="Current operational spread for this range.">
           <div className="space-y-3">
             {(analytics?.orderStatusBreakdown || []).map((item) => (
-              <div key={item.status} className="flex items-center justify-between rounded-[18px] bg-slate-50/80 p-4">
+              <div key={item.status} className="flex items-center justify-between rounded-2xl bg-slate-50/80 p-4">
                 <StatusBadge status={item.status} />
                 <span className="font-semibold text-slate-900">{item.orders}</span>
               </div>
@@ -185,9 +185,9 @@ export function AdminSalesAnalyticsPage() {
       </div>
 
       <SectionCard title="Report table" description="Printable report rows for sales, payments, and order statuses.">
-        <div className="overflow-x-auto rounded-[20px] border border-slate-100">
+        <div className="overflow-x-auto rounded-2xl border border-slate-100">
           <table className="min-w-full divide-y divide-slate-100 text-sm">
-            <thead className="bg-slate-50 text-left text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
+            <thead className="bg-slate-50 text-left text-xs font-bold text-slate-500">
               <tr>
                 <th className="px-4 py-3">Section</th>
                 <th className="px-4 py-3">Name</th>

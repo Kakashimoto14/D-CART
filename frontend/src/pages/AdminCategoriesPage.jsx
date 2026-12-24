@@ -58,7 +58,7 @@ function CategoryModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/40 p-0 sm:items-center sm:p-4">
-      <div className="max-h-[92vh] w-full overflow-y-auto rounded-t-[28px] bg-white shadow-2xl sm:max-w-2xl sm:rounded-[28px]">
+      <div className="max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-white shadow-2xl sm:max-w-2xl sm:rounded-2xl">
         <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-4">
           <div>
             <p className="brand-kicker">Category details</p>
@@ -72,7 +72,7 @@ function CategoryModal({
         </div>
 
         <form onSubmit={onSubmit} className="space-y-5 px-5 py-5">
-          <div className="overflow-hidden rounded-[24px] border border-slate-100 bg-brand-50">
+          <div className="overflow-hidden rounded-2xl border border-slate-100 bg-brand-50">
             <div className="aspect-[16/8]">
               <CategoryArtwork category={previewCategory} />
             </div>
@@ -343,7 +343,7 @@ export function AdminCategoriesPage() {
           </FilterToolbar>
 
           {filteredCategories.length === 0 ? (
-            <div className="rounded-[20px] border border-dashed border-slate-200 px-5 py-12 text-center">
+            <div className="rounded-2xl border border-dashed border-slate-200 px-5 py-12 text-center">
               <Search className="mx-auto h-8 w-8 text-slate-300" />
               <p className="mt-3 font-semibold text-slate-900">No categories found</p>
               <p className="mt-1 text-sm text-slate-500">Adjust search or create a new category.</p>
@@ -351,7 +351,7 @@ export function AdminCategoriesPage() {
           ) : view === "grid" ? (
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
               {filteredCategories.map((category) => (
-                <article key={category.id} className="overflow-hidden rounded-[22px] border border-slate-100 bg-white shadow-sm">
+                <article key={category.id} className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
                   <div className="relative aspect-[16/9] bg-brand-50">
                     <CategoryArtwork category={category} />
                     <div className="absolute left-3 top-3">
@@ -387,9 +387,9 @@ export function AdminCategoriesPage() {
               ))}
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-[20px] border border-slate-100">
+            <div className="overflow-x-auto rounded-2xl border border-slate-100">
               <table className="min-w-full divide-y divide-slate-100 text-sm">
-                <thead className="bg-slate-50 text-left text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
+                <thead className="bg-slate-50 text-left text-xs font-bold text-slate-500">
                   <tr>
                     <th className="px-4 py-3">Category</th>
                     <th className="px-4 py-3">Products</th>

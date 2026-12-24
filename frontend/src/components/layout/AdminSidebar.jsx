@@ -17,7 +17,7 @@ function SidebarLink({ item, compact = false, onNavigate }) {
           <>
             <span className="flex-1">{item.label}</span>
             {item.badge ? (
-              <span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+              <span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-500">
                 {item.badge}
               </span>
             ) : null}
@@ -44,7 +44,7 @@ function SidebarLink({ item, compact = false, onNavigate }) {
         <>
           <span className="flex-1">{item.label}</span>
           {item.badge ? (
-            <span className="rounded-full bg-white/20 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.16em]">
+            <span className="rounded-full bg-white/20 px-2 py-1 text-[10px] font-semibold">
               {item.badge}
             </span>
           ) : null}
@@ -64,7 +64,7 @@ function SidebarBody({ links, utilityLinks, compact, onNavigate, onToggleCompact
           </div>
           {!compact ? (
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-600">
+              <p className="text-xs font-semibold text-brand-600">
                 D&apos;Cart
               </p>
               <p className="text-sm font-semibold text-ink">Fresh operations</p>
@@ -84,7 +84,7 @@ function SidebarBody({ links, utilityLinks, compact, onNavigate, onToggleCompact
       <div className="flex-1 overflow-y-auto px-4 py-5">
         <div className="space-y-1">
           {!compact ? (
-            <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-400">
+            <p className="px-3 pb-2 text-[11px] font-semibold text-slate-400">
               Operations
             </p>
           ) : null}
@@ -101,7 +101,7 @@ function SidebarBody({ links, utilityLinks, compact, onNavigate, onToggleCompact
         {utilityLinks?.length ? (
           <div className="mt-8 space-y-1">
             {!compact ? (
-              <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-400">
+              <p className="px-3 pb-2 text-[11px] font-semibold text-slate-400">
                 Utility
               </p>
             ) : null}

@@ -122,23 +122,17 @@ export function OrdersPage() {
   return (
     <section className="space-y-6">
       <div>
-        <p className="brand-kicker">
-          Order tracking
-        </p>
-        <h2 className="mt-2 text-3xl font-bold text-ink">Your grocery orders</h2>
-        <p className="mt-2 text-sm text-slate-500">
-          Follow progress, check payment status, and jump into any order anytime.
-        </p>
+        <h1 className="display text-4xl text-ink sm:text-5xl">Your orders</h1>
       </div>
 
       {error ? <p className="text-sm font-medium text-rose-600">{error}</p> : null}
       {liveMessage ? (
         <p className="text-sm font-medium text-brand-600">
-          Live updates {isConnected ? "connected" : "reconnecting"}: {liveMessage}
+          {liveMessage}
         </p>
       ) : (
         <p className="text-sm text-slate-500">
-          Live order tracking is {isConnected ? "connected" : "connecting"}.
+          {isConnected ? "This page updates on its own." : "Connecting to live updates..."}
         </p>
       )}
 
@@ -279,7 +273,7 @@ export function OrdersPage() {
                     ))}
                   </div>
                   <div className="rounded-lg bg-slate-50 px-4 py-4">
-                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">
+                    <p className="text-xs font-semibold text-slate-400">
                       Delivery
                     </p>
                     <p className="mt-2 text-sm font-medium text-slate-700">
@@ -390,7 +384,7 @@ function OrderProgress({ status }) {
 
   return (
     <div className="mt-4">
-      <div className="mb-2 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+      <div className="mb-2 flex items-center justify-between text-[11px] font-semibold text-slate-400">
         <span>Live progress</span>
         <span>{status.replaceAll("_", " ")}</span>
       </div>

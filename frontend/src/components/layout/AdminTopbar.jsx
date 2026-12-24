@@ -15,7 +15,7 @@ export function AdminTopbar({ title, subtitle, user, onMenuClick }) {
               <Menu className="h-5 w-5" />
             </button>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-600">
+              <p className="text-xs font-semibold text-brand-600">
                 D&apos;Cart operations
               </p>
               <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
@@ -56,7 +56,7 @@ export function AdminTopbar({ title, subtitle, user, onMenuClick }) {
           <div className="flex items-center justify-between rounded-2xl border border-emerald-950/5 bg-gradient-to-r from-brand-50 to-white px-4 py-3 shadow-sm lg:min-w-[280px]">
             <div>
               <p className="text-sm font-semibold text-slate-900">{user?.name}</p>
-              <p className="text-xs uppercase tracking-[0.2em] text-slate-400">{user?.role}</p>
+              <p className="text-xs text-slate-400">{user?.role}</p>
             </div>
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-500 text-sm font-bold text-white shadow-lg shadow-brand-900/15">
               {user?.name?.[0] || "D"}

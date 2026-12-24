@@ -175,7 +175,7 @@ export function AdminInventoryPage() {
                 const nextBatch = item.batches.find((batch) => batch.remainingQty > 0) || item.batches[0];
                 const tone = item.isLowStock ? "danger" : item.batches.some((batch) => batch.isNearExpiry) ? "warning" : "success";
                 return (
-                  <div key={item.productId} className="rounded-[22px] border border-slate-100 bg-slate-50/70 p-4">
+                  <div key={item.productId} className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
                     <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-3">
@@ -199,7 +199,7 @@ export function AdminInventoryPage() {
                             tone={tone}
                           />
                           {nextBatch ? (
-                            <div className="rounded-[18px] bg-white/90 p-4 text-sm text-slate-500">
+                            <div className="rounded-2xl bg-white/90 p-4 text-sm text-slate-500">
                               <p className="font-semibold text-slate-800">Next batch</p>
                               <p className="mt-2">
                                 {nextBatch.batchCode} {nextBatch.supplier ? `- ${nextBatch.supplier}` : ""}
@@ -216,7 +216,7 @@ export function AdminInventoryPage() {
                 );
               })}
               {filteredInventory.length === 0 ? (
-                <p className="rounded-[20px] border border-dashed border-slate-200 px-4 py-10 text-center text-sm text-slate-500">
+                <p className="rounded-2xl border border-dashed border-slate-200 px-4 py-10 text-center text-sm text-slate-500">
                   No inventory records match your filters.
                 </p>
               ) : null}
@@ -282,8 +282,8 @@ export function AdminInventoryPage() {
 
           <SectionCard title="Alert queues" description="Items that need attention from the stock team.">
             <div className="space-y-4">
-              <div className="rounded-[20px] bg-rose-50 p-4">
-                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-rose-700">Low stock</p>
+              <div className="rounded-2xl bg-rose-50 p-4">
+                <p className="text-sm font-semibold text-rose-700">Low stock</p>
                 <div className="mt-3 space-y-3">
                   {alerts.lowStock.slice(0, 5).map((item) => (
                     <div key={item.productId} className="rounded-2xl bg-white p-4">
@@ -297,8 +297,8 @@ export function AdminInventoryPage() {
                 </div>
               </div>
 
-              <div className="rounded-[20px] bg-amber-50 p-4">
-                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-amber-700">Near expiry</p>
+              <div className="rounded-2xl bg-amber-50 p-4">
+                <p className="text-sm font-semibold text-amber-700">Near expiry</p>
                 <div className="mt-3 space-y-3">
                   {alerts.nearExpiry.slice(0, 5).map((item) => {
                     const nextBatch = item.batches.find((batch) => batch.isNearExpiry);

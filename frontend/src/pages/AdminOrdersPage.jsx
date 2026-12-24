@@ -108,7 +108,7 @@ function OrderProgress({ status }) {
               isDone ? "border-brand-200 bg-brand-50" : "border-slate-200 bg-white"
             }`}
           >
-            <span className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
+            <span className="text-xs font-bold text-slate-500">
               Step {index + 1}
             </span>
             <p className="mt-1 font-semibold text-slate-900">{STATUS_LABELS[step]}</p>
@@ -122,7 +122,7 @@ function OrderProgress({ status }) {
 function DetailRow({ label, value }) {
   return (
     <div className="rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3">
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">{label}</p>
+      <p className="text-xs font-bold text-slate-500">{label}</p>
       <p className="mt-1 break-words text-sm font-medium text-slate-800">{value || "Not provided"}</p>
     </div>
   );
@@ -147,7 +147,7 @@ function OrderDetailDrawer({
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/40 px-0 sm:px-4">
-      <div className="ml-auto flex h-full w-full max-w-3xl flex-col bg-white shadow-2xl sm:rounded-l-[28px]">
+      <div className="ml-auto flex h-full w-full max-w-3xl flex-col bg-white shadow-2xl sm:rounded-l-2xl">
         <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-4">
           <div>
             <p className="brand-kicker">Order detail</p>
@@ -172,7 +172,7 @@ function OrderDetailDrawer({
               {order.refundStatus ? <StatusBadge status={order.refundStatus} /> : null}
             </div>
 
-            <div className="mt-5 rounded-[24px] border border-slate-100 bg-white p-4 shadow-sm">
+            <div className="mt-5 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
               <OrderProgress status={order.status} />
             </div>
 
@@ -185,10 +185,10 @@ function OrderDetailDrawer({
               <DetailRow label="Rider" value={latestAssignment?.rider?.user?.name || latestAssignment?.rider?.name} />
             </div>
 
-            <div className="mt-4 rounded-[24px] border border-slate-100 bg-slate-50 px-4 py-4">
+            <div className="mt-4 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Delivery address</p>
+                  <p className="text-xs font-bold text-slate-500">Delivery address</p>
                   <p className="mt-2 text-sm leading-6 text-slate-800">
                     {order.delivery?.address || "No delivery address"}
                   </p>
@@ -212,7 +212,7 @@ function OrderDetailDrawer({
               </div>
             </div>
 
-            <div className="mt-5 rounded-[24px] border border-slate-100 bg-white p-4">
+            <div className="mt-5 rounded-2xl border border-slate-100 bg-white p-4">
               <p className="text-sm font-bold text-slate-950">Items ordered</p>
               <div className="mt-3 divide-y divide-slate-100">
                 {order.items.map((item) => (
@@ -243,7 +243,7 @@ function OrderDetailDrawer({
               </div>
             </div>
 
-            <div className="mt-5 rounded-[24px] border border-slate-100 bg-white p-4">
+            <div className="mt-5 rounded-2xl border border-slate-100 bg-white p-4">
               <p className="text-sm font-bold text-slate-950">Next action</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {order.status === "PENDING" ? (
@@ -304,7 +304,7 @@ function OrderDetailDrawer({
               </div>
             </div>
 
-            <div className="mt-5 rounded-[24px] border border-slate-100 bg-white p-4">
+            <div className="mt-5 rounded-2xl border border-slate-100 bg-white p-4">
               <p className="text-sm font-bold text-slate-950">Status timeline</p>
               <div className="mt-4 space-y-3">
                 {(order.statusHistory || []).length > 0 ? (
@@ -672,7 +672,7 @@ export function AdminOrdersPage() {
                 <button
                   key={order.id}
                   type="button"
-                  className="w-full rounded-[22px] border border-slate-100 bg-slate-50/70 p-4 text-left transition hover:border-brand-200 hover:bg-white hover:shadow-sm"
+                  className="w-full rounded-2xl border border-slate-100 bg-slate-50/70 p-4 text-left transition hover:border-brand-200 hover:bg-white hover:shadow-sm"
                   onClick={() => loadOrderDetail(order.id)}
                 >
                   <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
@@ -706,7 +706,7 @@ export function AdminOrdersPage() {
               );
             })}
             {filteredOrders.length === 0 ? (
-              <div className="rounded-[20px] border border-dashed border-slate-200 px-4 py-10 text-center">
+              <div className="rounded-2xl border border-dashed border-slate-200 px-4 py-10 text-center">
                 <Search className="mx-auto h-8 w-8 text-slate-300" />
                 <p className="mt-3 font-semibold text-slate-900">No orders found</p>
                 <p className="mt-1 text-sm text-slate-500">Try a different search or status filter.</p>
@@ -772,7 +772,7 @@ export function AdminOrdersPage() {
             </form>
             <div className="mt-5 space-y-3">
               {upcomingSlots.slice(0, 6).map((slot) => (
-                <div key={slot.id} className="rounded-[18px] border border-slate-100 bg-slate-50/70 p-4 text-sm text-slate-500">
+                <div key={slot.id} className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 text-sm text-slate-500">
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <p className="font-semibold text-slate-900">
@@ -794,7 +794,7 @@ export function AdminOrdersPage() {
               {dispatchBoard.readyOrders.map((order) => {
                 const assigned = order.delivery?.assignments?.[0] || null;
                 return (
-                  <div key={order.id} className="rounded-[22px] border border-slate-100 bg-slate-50/70 p-4">
+                  <div key={order.id} className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
                     <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                       <div>
                         <div className="flex flex-wrap items-center gap-3">
@@ -862,7 +862,7 @@ export function AdminOrdersPage() {
                 {dispatchBoard.activeAssignments.map((assignment) => {
                   const form = deliveryActionForms[assignment.id] || createInitialDeliveryActionForm();
                   return (
-                    <div key={assignment.id} className="rounded-[22px] border border-slate-100 bg-slate-50/70 p-4">
+                    <div key={assignment.id} className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
                           <p className="font-semibold text-slate-900">

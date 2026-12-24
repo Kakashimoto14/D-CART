@@ -70,7 +70,7 @@ export function AdminSuppliersPage() {
 
           <div className="grid gap-4 lg:grid-cols-2">
             {suppliers.map((supplier) => (
-              <div key={supplier.id} className="rounded-[22px] border border-slate-100 bg-slate-50/70 p-5">
+              <div key={supplier.id} className="rounded-2xl border border-slate-100 bg-slate-50/70 p-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <p className="text-lg font-bold text-slate-900">{supplier.name}</p>
@@ -99,7 +99,7 @@ export function AdminSuppliersPage() {
             ))}
           </div>
           {suppliers.length === 0 ? (
-            <p className="rounded-[20px] border border-dashed border-slate-200 px-4 py-10 text-center text-sm text-slate-500">
+            <p className="rounded-2xl border border-dashed border-slate-200 px-4 py-10 text-center text-sm text-slate-500">
               No supplier names have been captured from inventory receiving yet.
             </p>
           ) : null}
