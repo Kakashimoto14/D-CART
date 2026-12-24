@@ -2,6 +2,7 @@ import React, { createContext, startTransition, useCallback, useEffect, useMemo,
 import { cartApi } from "../api/cartApi";
 import { orderApi } from "../api/orderApi";
 import { useAuth } from "../hooks/useAuth";
+import { mergeGuestCart, readGuestCart, writeGuestCart } from "../utils/guestCart.js";
 
 export const CustomerContext = createContext(null);
 
@@ -20,6 +21,18 @@ const buildEmptyCart = () => ({
   userId: null,
   items: [],
   subtotal: 0
+});
+
+const buildGuestCart = () => resolveCartTotals({ ...buildEmptyCart(), items: readGuestCart() });
+
+const toCartProduct = (product) => ({
+  id: product.id,
+  name: product.name,
+  price: Number(product.price),
+  stock: Number(product.stock || 0),
+  category: product.category || null,
+  image: product.image || null,
+  unit: product.unit || null
 });
 
 const cloneCart = (cart) =>
@@ -57,7 +70,9 @@ const selectFeaturedOrder = (orders, preferredOrderId) => {
 };
 
 export function CustomerProvider({ children }) {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, isReady } = useAuth();
+  const isCustomer = isAuthenticated && user?.role === "CUSTOMER";
+  const isSessionSettled = isCustomer || isReady;
   const [cart, setCart] = useState(buildEmptyCart);
   const [isCartReady, setIsCartReady] = useState(false);
   const [activeOrder, setActiveOrder] = useState(null);
@@ -109,18 +124,32 @@ export function CustomerProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    if (!isAuthenticated || user?.role !== "CUSTOMER") {
-      setCart(buildEmptyCart());
-      setIsCartReady(false);
-      setActiveOrder(null);
-      setIsOrdersReady(false);
-      setToast(null);
-      return;
+    setActiveOrder(null);
+    setIsOrdersReady(false);
+
+    if (!isCustomer) {
+      setCart(buildGuestCart());
+      // A stored token means a session is being restored, so wait before
+      // showing a visitor basket that the account cart is about to replace.
+      setIsCartReady(isSessionSettled || !window.localStorage.getItem("dcart_token"));
+      return undefined;
     }
 
     let isMounted = true;
+    setIsCartReady(false);
 
-    Promise.allSettled([refreshCart(), refreshOrders()]).then(() => {
+    const loadCart = async () => {
+      const { moved, dropped } = await mergeGuestCart(cartApi.addItem);
+      if (!isMounted) return;
+      if (dropped) {
+        showToast(`${dropped} ${dropped === 1 ? "item is" : "items are"} no longer in stock and left your basket`, "neutral");
+      } else if (moved) {
+        showToast("Your basket is saved to your account");
+      }
+      await refreshCart();
+    };
+
+    Promise.allSettled([loadCart(), refreshOrders()]).then(() => {
       if (!isMounted) {
         return;
       }
@@ -132,9 +161,18 @@ export function CustomerProvider({ children }) {
     return () => {
       isMounted = false;
     };
-  }, [isAuthenticated, refreshCart, refreshOrders, user?.role]);
+  }, [isCustomer, isSessionSettled, refreshCart, refreshOrders, showToast]);
 
   const mutateCart = useCallback(async (request, optimisticCart = null) => {
+    if (!isCustomer) {
+      const nextCart = resolveCartTotals(optimisticCart || cart);
+      setCart(nextCart);
+      writeGuestCart(
+        nextCart.items.map(({ productId, quantity, product }) => ({ productId, quantity, product }))
+      );
+      return nextCart;
+    }
+
     const previousCart = cloneCart(cart);
 
     if (optimisticCart) {
@@ -151,7 +189,7 @@ export function CustomerProvider({ children }) {
       }
       throw error;
     }
-  }, [cart]);
+  }, [cart, isCustomer]);
 
   const addToCart = useCallback(async (product, quantity = 1) => {
     const currentCart = cloneCart(cart) || buildEmptyCart();
@@ -171,17 +209,12 @@ export function CustomerProvider({ children }) {
           id: `temp-${product.id}`,
           productId: product.id,
           quantity,
-          product: {
-            id: product.id,
-            name: product.name,
-            price: Number(product.price),
-            stock: product.stock,
-            category: product.category || null,
-            image: product.image || null,
-            unit: product.unit || null
-          }
+          product: toCartProduct(product)
         });
       }
+    } else if (!isCustomer) {
+      showToast(`Only ${Number(product.stock || 0)} in stock`, "neutral");
+      return currentCart;
     }
 
     const nextCart = await mutateCart(
@@ -193,9 +226,9 @@ export function CustomerProvider({ children }) {
       optimisticCart
     );
 
-    showToast(existingItem ? "Cart updated" : "Added to cart");
+    if (!existingItem) showToast(`${product.name} added`);
     return nextCart;
-  }, [cart, mutateCart, showToast]);
+  }, [cart, isCustomer, mutateCart, showToast]);
 
   const updateCartItem = useCallback(async (productId, quantity) => {
     const currentCart = cloneCart(cart) || buildEmptyCart();
@@ -247,6 +280,7 @@ export function CustomerProvider({ children }) {
 
   const value = useMemo(() => ({
     cart,
+    isGuest: !isCustomer,
     cartCount,
     cartSubtotal: Number(cart.subtotal || 0),
     isCartReady,
@@ -268,6 +302,7 @@ export function CustomerProvider({ children }) {
     cartCount,
     clearCart,
     isCartReady,
+    isCustomer,
     isOrdersReady,
     refreshCart,
     refreshOrders,

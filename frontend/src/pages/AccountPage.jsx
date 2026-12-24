@@ -21,17 +21,17 @@ export function AccountPage() {
     {
       to: "/products",
       label: "Continue shopping",
-      description: "Jump back into the full grocery catalog."
+      description: "Back to the shelves."
     }
   ];
 
   return (
     <section className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
       <div className="panel overflow-hidden">
-        <div className="bg-[linear-gradient(135deg,#0d1b2a_0%,#2b3137_100%)] px-6 py-7 text-white">
-          <div className="inline-flex h-14 w-14 items-center justify-center rounded-[22px] bg-white/10">
+        <div className="bg-ink px-6 py-7 text-white">
+          <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
             {user?.avatarUrl ? (
-              <img src={user.avatarUrl} alt={user.name} className="h-14 w-14 rounded-[22px] object-cover" />
+              <img src={user.avatarUrl} alt={user.name} className="h-14 w-14 rounded-2xl object-cover" />
             ) : (
               <UserRound className="h-7 w-7" />
             )}
@@ -41,8 +41,8 @@ export function AccountPage() {
         </div>
 
         <div className="space-y-4 px-6 py-6">
-          <div className="rounded-[22px] border border-slate-200 bg-slate-50 px-4 py-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4">
+            <p className="text-xs font-semibold text-slate-500">
               Sign-in method
             </p>
             <p className="mt-2 text-lg font-semibold text-slate-900">
@@ -59,20 +59,17 @@ export function AccountPage() {
 
       <div className="space-y-4">
         <div>
-          <p className="brand-kicker">
-            Quick actions
-          </p>
-          <h1 className="mt-2 text-3xl font-bold text-ink">Keep the essentials close</h1>
+          <h1 className="display text-4xl text-ink sm:text-5xl">Your account</h1>
         </div>
 
         {quickLinks.map((link, index) => (
           <Link
             key={link.to}
             to={link.to}
-            className="panel flex items-center justify-between gap-4 px-5 py-5 transition hover:-translate-y-0.5"
+            className="panel flex items-center justify-between gap-4 px-5 py-5 transition "
           >
             <div className="flex items-start gap-4">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-[20px] bg-brand-50 text-brand-600">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
                 {index === 0 ? (
                   <ShoppingBag className="h-5 w-5" />
                 ) : index === 1 ? (

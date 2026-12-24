@@ -162,7 +162,7 @@ export function PaymentResultPanel({ variant }) {
   return (
     <div className="flex min-h-[70vh] items-center justify-center px-4 py-10">
       <section className="panel w-full max-w-2xl px-8 py-10 text-center">
-        <p className={`text-sm font-semibold uppercase tracking-[0.24em] ${tone.eyebrow}`}>
+        <p className={`text-sm font-semibold ${tone.eyebrow}`}>
           {presentation.eyebrow}
         </p>
         <h1 className="mt-3 text-3xl font-bold text-ink">{presentation.title}</h1>

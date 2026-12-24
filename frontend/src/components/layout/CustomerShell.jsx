@@ -1,61 +1,88 @@
-import { ClipboardList, Home, LogOut, ShoppingBasket, ShoppingCart, UserRound } from "lucide-react";
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { ClipboardList, Home, LogOut, Search, ShoppingBasket, ShoppingCart, UserRound } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { CustomerProvider } from "../../context/CustomerContext.jsx";
+import { useAuth } from "../../hooks/useAuth.js";
 import { useCustomer } from "../../hooks/useCustomer.js";
+import { currency } from "../../utils/format.js";
+import { BrandLogo } from "../brand/BrandLogo.jsx";
 import { CustomerToastRegion } from "../customer/CustomerToastRegion.jsx";
 import { StickyCartBar } from "../customer/StickyCartBar.jsx";
-import { BrandLogo } from "../brand/BrandLogo.jsx";
 
 const mobileNavigation = [
   { to: "/home", label: "Home", icon: Home },
   { to: "/products", label: "Shop", icon: ShoppingBasket },
-  { to: "/cart", label: "Cart", icon: ShoppingCart },
+  { to: "/cart", label: "Basket", icon: ShoppingCart },
   { to: "/orders", label: "Orders", icon: ClipboardList },
   { to: "/account", label: "Account", icon: UserRound }
 ];
 
-function CustomerLayout({ user, logout }) {
-  const location = useLocation();
-  const { activeOrder, cartCount, cartSubtotal, toast } = useCustomer();
-
-  const showStickyCart =
-    cartCount > 0 && location.pathname !== "/cart" && !location.pathname.startsWith("/checkout");
+function HeaderSearch() {
+  const navigate = useNavigate();
+  const [term, setTerm] = useState("");
 
   return (
-    <div className="min-h-screen bg-transparent">
-      <CustomerToastRegion toast={toast} />
+    <form
+      role="search"
+      className="relative hidden min-w-0 max-w-lg flex-1 md:block"
+      onSubmit={(event) => {
+        event.preventDefault();
+        navigate(term.trim() ? `/products?q=${encodeURIComponent(term.trim())}` : "/products");
+        setTerm("");
+      }}
+    >
+      <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-600" />
+      <input
+        type="search"
+        value={term}
+        onChange={(event) => setTerm(event.target.value)}
+        aria-label="Search products"
+        placeholder="Search rice, noodles, soap..."
+        className="field h-11 py-0 pl-11"
+      />
+    </form>
+  );
+}
 
-      <header className="sticky top-0 z-30 border-b border-white/70 bg-[#fff6ee]/92 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-          <div className="flex min-w-0 items-center gap-3">
-            <BrandLogo variant="icon" className="h-11 w-11 shrink-0 overflow-hidden rounded-2xl shadow-sm sm:hidden" imageClassName="h-11 w-11" />
-            <BrandLogo className="hidden h-12 w-44 rounded-2xl bg-white px-3 py-2 shadow-sm sm:inline-flex" imageClassName="h-8" />
-            <div className="min-w-0">
-            <div className="flex items-center gap-3">
-              <h1 className="truncate text-base font-bold text-ink sm:text-lg">Groceries. Delivered. Fast.</h1>
-              {activeOrder ? (
-                <NavLink
-                  to={`/orders/${activeOrder.id}`}
-                  className="hidden rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-600 md:inline-flex"
-                >
-                  Track order #{activeOrder.id}
-                </NavLink>
-              ) : null}
-            </div>
-            <p className="truncate text-xs text-slate-500">Your everyday essentials, delivered with care.</p>
-            </div>
-          </div>
+function CustomerLayout() {
+  const location = useLocation();
+  const { logout, user } = useAuth();
+  const { activeOrder, cartCount, cartSubtotal, isGuest, toast } = useCustomer();
+  const isHome = location.pathname === "/home";
+  const isShop = location.pathname === "/products";
+  const showStickyCart = cartCount > 0 && isShop;
 
-          <nav className="hidden items-center gap-2 lg:flex">
-            {mobileNavigation.map((link) => (
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80] focus:rounded-xl focus:bg-white focus:px-4 focus:py-3">
+        Skip to content
+      </a>
+      {/* The home receipt already shows each added item. */}
+      <CustomerToastRegion toast={isHome && toast?.tone === "success" ? null : toast} />
+
+      <header className="sticky top-0 z-30 border-b border-slate-300 bg-white">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:gap-6 sm:px-6 lg:px-8">
+          <Link to="/home" aria-label="D'Cart home" className="shrink-0 text-ink">
+            <BrandLogo imageClassName="h-9 w-auto" />
+          </Link>
+
+          {isShop ? <div className="hidden flex-1 md:block" /> : <HeaderSearch />}
+
+          <nav aria-label="Main" className="ml-auto hidden items-center gap-1 lg:flex">
+            {[
+              { to: "/products", label: "Shop" },
+              { to: "/orders", label: "Orders" }
+            ].map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
                 className={({ isActive }) =>
-                  `rounded-full px-4 py-2 text-sm font-semibold transition ${
-                    isActive
-                      ? "bg-ink text-white"
-                      : "text-slate-600 hover:bg-white hover:text-ink"
+                  `rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors hover:bg-slate-100 ${
+                    isActive ? "bg-slate-100 text-ink" : "text-slate-700"
                   }`
                 }
               >
@@ -64,71 +91,105 @@ function CustomerLayout({ user, logout }) {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
-            <div className="rounded-[22px] border border-white/80 bg-white px-4 py-3 text-right shadow-sm">
-              <p className="text-sm font-semibold text-slate-900">{user?.name}</p>
-              <p className="text-xs uppercase tracking-[0.18em] text-slate-400">
-                {user?.authProvider === "GOOGLE" ? "Google sign-in" : "Email sign-in"}
-              </p>
-            </div>
-            <button type="button" onClick={logout} className="btn-secondary px-3 py-3">
-              <LogOut className="h-4 w-4" />
-            </button>
+          <div className="ml-auto flex items-center gap-2 lg:ml-0">
+            {isGuest ? (
+              <Link to="/login" state={{ from: location.pathname }} className="rounded-xl px-3 py-2.5 text-sm font-semibold text-ink hover:bg-slate-100">
+                Sign in
+              </Link>
+            ) : (
+              <>
+                <Link to="/account" className="hidden max-w-40 truncate rounded-xl px-3 py-2.5 text-sm font-semibold text-ink hover:bg-slate-100 lg:block">
+                  {user?.name?.split(" ")[0] || "Account"}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => logout()}
+                  aria-label="Sign out"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100"
+                >
+                  <LogOut className="h-5 w-5" />
+                </button>
+              </>
+            )}
+            <Link
+              to="/cart"
+              aria-label={`Basket, ${cartCount} ${cartCount === 1 ? "item" : "items"}, ${currency(cartSubtotal)}`}
+              className="hidden h-11 items-center gap-2.5 rounded-xl bg-ink px-3.5 text-sm font-bold tabular-nums text-white transition-colors hover:bg-slate-700 sm:inline-flex"
+            >
+              <ShoppingCart className="h-5 w-5" />
+              <span className="rounded bg-tag px-1.5 text-ink">{cartCount}</span>
+              <span className="hidden xl:inline">{currency(cartSubtotal)}</span>
+            </Link>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-3 pb-28 pt-4 sm:px-6 lg:px-8 lg:pb-10 lg:pt-8">
+      {activeOrder && !location.pathname.startsWith("/orders/") ? (
+        <Link to={`/orders/${activeOrder.id}`} className="bg-tag px-4 py-2.5 text-center text-sm font-semibold text-ink hover:underline">
+          Order #{activeOrder.id} is {activeOrder.status.replaceAll("_", " ").toLowerCase()}. Track it
+        </Link>
+      ) : null}
+
+      <main
+        id="main"
+        className={`w-full flex-1 ${isHome ? "" : "mx-auto max-w-7xl px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pt-8"}`}
+      >
         <Outlet />
       </main>
 
+      <footer className="border-t border-slate-300 bg-white pb-24 lg:pb-0">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8">
+          <div>
+            <BrandLogo className="text-ink" imageClassName="h-9 w-auto" />
+            <p className="mt-3 max-w-sm text-sm leading-6 text-slate-700">
+              Online ordering and delivery for Decolores Grocery Store in Rodriguez, Rizal.
+            </p>
+          </div>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-ink">
+            <Link to="/products" className="py-2 hover:underline">All products</Link>
+            <Link to="/orders" className="py-2 hover:underline">Track an order</Link>
+            {isGuest ? <Link to="/register" className="py-2 hover:underline">Create an account</Link> : null}
+            {isGuest ? <Link to="/login" className="py-2 hover:underline">Staff sign-in</Link> : null}
+          </nav>
+        </div>
+      </footer>
+
       {showStickyCart ? <StickyCartBar itemCount={cartCount} subtotal={cartSubtotal} /> : null}
 
-      <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-white/80 bg-[#fff6ee]/95 px-2 pb-[calc(env(safe-area-inset-bottom,0px)+0.35rem)] pt-1.5 backdrop-blur xl:hidden">
-        <div className="mx-auto grid max-w-xl grid-cols-5 gap-1">
-          {mobileNavigation.map((link) => {
-            const Icon = link.icon;
-            const isActive =
-              location.pathname === link.to ||
-              (link.to === "/orders" && location.pathname.startsWith("/orders/"));
-
-            return (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                className={`relative flex flex-col items-center justify-center rounded-xl px-2 py-1.5 text-[10px] font-semibold transition ${
-                  isActive ? "bg-ink text-white shadow-sm" : "text-slate-500"
-                }`}
-              >
-                <Icon className="mb-0.5 h-4 w-4" />
-                <span>{link.label}</span>
-                {link.to === "/cart" && cartCount ? (
-                  <span className="absolute right-3 top-1 inline-flex min-w-5 items-center justify-center rounded-full bg-brand-500 px-1.5 text-[10px] font-bold text-white">
-                    {cartCount > 99 ? "99+" : cartCount}
-                  </span>
-                ) : null}
-              </NavLink>
-            );
-          })}
-        </div>
-        <div className="mx-auto mt-1 flex max-w-xl justify-center lg:hidden">
-          <button
-            type="button"
-            onClick={logout}
-            className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400"
-          >
-            Sign out
-          </button>
+      <nav
+        aria-label="Quick links"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-300 bg-white px-2 pb-[env(safe-area-inset-bottom,0px)] lg:hidden"
+      >
+        <div className="mx-auto grid max-w-xl grid-cols-5">
+          {mobileNavigation.map(({ to, label, icon: Icon }) => (
+            <NavLink
+              key={to}
+              to={to}
+              className={({ isActive }) =>
+                `relative flex min-h-14 flex-col items-center justify-center gap-1 border-t-2 text-xs font-semibold ${
+                  isActive ? "border-brand-500 text-ink" : "border-transparent text-slate-600"
+                }`
+              }
+            >
+              <Icon className="h-5 w-5" />
+              {label}
+              {to === "/cart" && cartCount ? (
+                <span className="absolute left-1/2 top-1 ml-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded bg-tag px-1 text-xs font-bold tabular-nums text-ink">
+                  {cartCount > 99 ? "99+" : cartCount}
+                </span>
+              ) : null}
+            </NavLink>
+          ))}
         </div>
       </nav>
     </div>
   );
 }
 
-export function CustomerShell({ user, logout }) {
+export function CustomerShell() {
   return (
     <CustomerProvider>
-      <CustomerLayout user={user} logout={logout} />
+      <CustomerLayout />
     </CustomerProvider>
   );
 }

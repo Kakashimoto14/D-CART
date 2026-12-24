@@ -21,7 +21,7 @@ export function AuthProvider({ children }) {
     authApi.logout().catch(() => {});
 
     if (redirect) {
-      navigate("/login", { replace: true });
+      navigate("/", { replace: true });
     }
   }, [navigate]);
 
@@ -61,8 +61,10 @@ export function AuthProvider({ children }) {
 
   // Auto-logout when the Axios interceptor detects a 401
   useEffect(() => {
+    // No redirect here: protected pages send the visitor to sign-in themselves,
+    // and the storefront stays open to guests.
     const handleUnauthorized = () => {
-      logout();
+      logout({ redirect: false });
     };
 
     window.addEventListener("dcart:unauthorized", handleUnauthorized);

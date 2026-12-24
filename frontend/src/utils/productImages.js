@@ -49,3 +49,12 @@ export const getProductImageUrl = (product, { forceFallback = false } = {}) => {
 
   return getCategoryFallbackImage(product?.category?.name);
 };
+
+/** A real photo set by the store, or an empty string when only stand-in art exists. */
+export const getProductPhotoUrl = (product) => {
+  const image = product?.image || "";
+  if (!image || isGeneratedPlaceholderImage(image) || image.startsWith("/images/product-fallbacks/")) {
+    return "";
+  }
+  return resolveImageUrl(image);
+};

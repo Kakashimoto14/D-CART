@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Poppins", "sans-serif"]
+        sans: ["Archivo", "system-ui", "sans-serif"]
       },
       colors: {
         brand: {
@@ -31,7 +31,8 @@ export default {
           600: "#ef5536",
           700: "#cc4429"
         },
-        cream: "#fff6ee",
+        cream: "#eef2f5",
+        tag: { DEFAULT: "#ffd23f", 100: "#fff3c4", 600: "#e0b000" },
         charcoal: "#2b3137",
         cool: "#b8bec6",
         grocery: {
@@ -42,14 +43,16 @@ export default {
         },
         accent: "#f97316"
       },
-      boxShadow: {
-        panel: "0 18px 48px rgba(13, 27, 42, 0.08)",
-        card: "0 12px 32px rgba(13, 27, 42, 0.07)",
-        soft: "0 8px 24px rgba(13, 27, 42, 0.06)"
+      borderRadius: {
+        xl: "0.5rem",
+        "2xl": "0.625rem",
+        "3xl": "0.75rem"
       },
-      backgroundImage: {
-        "mesh-soft":
-          "radial-gradient(circle at top left, rgba(255, 107, 74, 0.16), transparent 32%), radial-gradient(circle at bottom right, rgba(13, 27, 42, 0.08), transparent 28%)"
+      boxShadow: {
+        panel: "0 1px 2px rgba(13, 27, 42, 0.05)",
+        card: "0 1px 2px rgba(13, 27, 42, 0.08)",
+        soft: "0 1px 2px rgba(13, 27, 42, 0.05)",
+        lift: "0 14px 30px -12px rgba(13, 27, 42, 0.35)"
       }
     }
   },

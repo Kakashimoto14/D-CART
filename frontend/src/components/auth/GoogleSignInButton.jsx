@@ -75,6 +75,7 @@ export function GoogleSignInButton({ onSuccess, onError, text = "signin_with" })
   useEffect(() => {
     const googleConfig = canInitializeGoogleSignIn();
     if (!googleConfig.enabled) {
+      console.info(googleConfig.message);
       setHelperMessage(googleConfig.message);
       return;
     }
@@ -124,14 +125,19 @@ export function GoogleSignInButton({ onSuccess, onError, text = "signin_with" })
     };
   }, [text]);
 
+  // Setup problems are for the developer console, not for shoppers.
+  if (helperMessage) return null;
+
   return (
-    <div className="space-y-2">
+    <div className="mb-6">
       <div
         ref={containerRef}
         className={`min-h-11 rounded-lg ${isReady ? "" : "bg-slate-100"}`}
         aria-live="polite"
       />
-      {helperMessage ? <p className="text-xs text-slate-500">{helperMessage}</p> : null}
+      <p className="mt-6 flex items-center gap-3 text-sm text-slate-600 before:h-px before:flex-1 before:bg-slate-300 after:h-px after:flex-1 after:bg-slate-300">
+        or use your email
+      </p>
     </div>
   );
 }

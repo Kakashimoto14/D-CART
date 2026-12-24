@@ -135,7 +135,7 @@ export function AdminNotificationsPage() {
           </div>
           <div className="space-y-3">
             {(notifications.events || []).slice(0, 10).map((event) => (
-              <div key={event.id} className="rounded-[22px] border border-slate-100 bg-slate-50/70 p-4">
+              <div key={event.id} className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                   <div>
                     <p className="font-semibold text-slate-900">{event.title}</p>
@@ -164,7 +164,7 @@ export function AdminNotificationsPage() {
         <SectionCard title="Recent notification delivery" description="Recent customer-facing email attempts with retry controls.">
           <div className="space-y-3">
             {(dashboard?.notifications?.recentLogs || []).map((log) => (
-              <div key={log.id} className="rounded-[22px] border border-slate-100 bg-slate-50/70 p-4">
+              <div key={log.id} className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-3">
@@ -202,14 +202,14 @@ export function AdminNotificationsPage() {
         <SectionCard title="Audit feed" description="Admin recovery and operational actions with actor attribution.">
           <div className="space-y-3">
             {(dashboard?.audit?.recentLogs || []).map((log) => (
-              <div key={log.id} className="rounded-[22px] border border-slate-100 bg-white p-4">
+              <div key={log.id} className="rounded-2xl border border-slate-100 bg-white p-4">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <p className="font-semibold text-slate-900">{log.action}</p>
                     <p className="mt-1 text-sm text-slate-500">
                       {log.actor?.name || "System"} • {log.entityType} #{log.entityId}
                     </p>
-                    <p className="mt-2 text-xs uppercase tracking-[0.22em] text-slate-400">
+                    <p className="mt-2 text-xs text-slate-400">
                       {formatDateTime(log.createdAt)}
                     </p>
                   </div>

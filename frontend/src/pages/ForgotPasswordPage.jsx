@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { authApi } from "../api/authApi";
-import { BrandLogo } from "../components/brand/BrandLogo.jsx";
+import { AuthPanel } from "../components/auth/AuthPanel.jsx";
 
 export function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -29,18 +29,8 @@ export function ForgotPasswordPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-10">
-      <div className="grid w-full max-w-5xl gap-6 lg:grid-cols-[1fr_1fr]">
-        <section className="panel px-6 py-8 sm:px-8">
-          <div className="mb-8 space-y-5">
-            <BrandLogo className="h-12 w-auto" imageClassName="h-12 w-auto" />
-            <p className="brand-kicker">Password recovery</p>
-            <h2 className="mt-2 text-3xl font-bold text-ink">Reset your password</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-500">
-              Enter your account email and we&apos;ll send a secure reset link.
-            </p>
-          </div>
-
+    <AuthPanel title="Reset your password" headline="Back to your basket in a minute.">
+          <p className="mb-6 leading-7 text-slate-700">Enter your account email and we&apos;ll send a reset link.</p>
           <form onSubmit={handleSubmit} className="space-y-4">
             <input
               type="email"
@@ -71,22 +61,6 @@ export function ForgotPasswordPage() {
               sign in
             </Link>
           </p>
-        </section>
-
-        <section className="panel hidden overflow-hidden lg:block">
-          <div className="flex h-full flex-col justify-between bg-[linear-gradient(135deg,#fff6ee_0%,#ffffff_52%,#ffe7db_100%)] px-10 py-12">
-            <div>
-              <p className="brand-kicker">Secure recovery</p>
-              <h1 className="mt-4 text-4xl font-extrabold leading-tight text-ink">
-                One secure link, one quick password reset.
-              </h1>
-            </div>
-            <p className="max-w-md text-sm leading-7 text-slate-600">
-              Reset links expire automatically so accounts stay protected even when emails are delayed.
-            </p>
-          </div>
-        </section>
-      </div>
-    </div>
+    </AuthPanel>
   );
 }

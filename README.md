@@ -40,6 +40,12 @@ The system aims to:
 * address validation for Rodriguez, Rizal only
 * order history and order tracking
 
+### Visitor Scope
+
+* browse and search the full catalog without an account
+* fill a basket that moves into the account cart after sign-in
+* check the delivery area and fee from the home page
+
 ### Admin Scope
 
 * administrative dashboard

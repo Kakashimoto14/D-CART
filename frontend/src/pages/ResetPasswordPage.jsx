@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { authApi } from "../api/authApi";
-import { BrandLogo } from "../components/brand/BrandLogo.jsx";
+import { AuthPanel } from "../components/auth/AuthPanel.jsx";
 
 export function ResetPasswordPage() {
   const navigate = useNavigate();
@@ -42,15 +42,7 @@ export function ResetPasswordPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-10">
-      <div className="grid w-full max-w-5xl gap-6 lg:grid-cols-[1fr_1fr]">
-        <section className="panel px-6 py-8 sm:px-8">
-          <div className="mb-8 space-y-5">
-            <BrandLogo className="h-12 w-auto" imageClassName="h-12 w-auto" />
-            <p className="brand-kicker">Create a new password</p>
-            <h2 className="mt-2 text-3xl font-bold text-ink">Choose something secure</h2>
-          </div>
-
+    <AuthPanel title="Choose a new password" headline="Back to your basket in a minute.">
           <form onSubmit={handleSubmit} className="space-y-4">
             <input
               type="password"
@@ -83,22 +75,6 @@ export function ResetPasswordPage() {
               sign in
             </Link>
           </p>
-        </section>
-
-        <section className="panel hidden overflow-hidden lg:block">
-          <div className="flex h-full flex-col justify-between bg-[linear-gradient(135deg,#fff6ee_0%,#ffffff_52%,#ffe7db_100%)] px-10 py-12">
-            <div>
-              <p className="brand-kicker">Account safety</p>
-              <h1 className="mt-4 text-4xl font-extrabold leading-tight text-ink">
-                Reset securely and get back to ordering fast.
-              </h1>
-            </div>
-            <p className="max-w-md text-sm leading-7 text-slate-600">
-              Use at least eight characters and avoid reusing an old password from another service.
-            </p>
-          </div>
-        </section>
-      </div>
-    </div>
+    </AuthPanel>
   );
 }

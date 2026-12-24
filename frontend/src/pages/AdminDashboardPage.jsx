@@ -475,7 +475,7 @@ export function AdminDashboardPage() {
     <section className="space-y-6">
       <div className="flex flex-col gap-4 rounded-lg bg-white/70 px-6 py-6 backdrop-blur-sm lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+          <p className="text-sm font-semibold text-brand-600">
             Admin
           </p>
           <h2 className="mt-2 text-3xl font-bold text-ink">Operations dashboard</h2>
@@ -599,7 +599,7 @@ export function AdminDashboardPage() {
       <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
         <div className="panel px-6 py-6">
           <div className="mb-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Reservation maintenance
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">Checkout hold cleanup</h3>
@@ -629,14 +629,14 @@ export function AdminDashboardPage() {
 
         <div className="panel px-6 py-6">
           <div className="mb-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Operations analytics
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">Fulfillment and dispatch timing</h3>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             <div className="rounded-lg border border-slate-100 px-4 py-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+              <p className="text-xs font-semibold text-slate-400">
                 Order to door
               </p>
               <p className="mt-2 text-2xl font-bold text-slate-900">
@@ -644,7 +644,7 @@ export function AdminDashboardPage() {
               </p>
             </div>
             <div className="rounded-lg border border-slate-100 px-4 py-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+              <p className="text-xs font-semibold text-slate-400">
                 Pack to dispatch
               </p>
               <p className="mt-2 text-2xl font-bold text-slate-900">
@@ -652,7 +652,7 @@ export function AdminDashboardPage() {
               </p>
             </div>
             <div className="rounded-lg border border-slate-100 px-4 py-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+              <p className="text-xs font-semibold text-slate-400">
                 Dispatch to door
               </p>
               <p className="mt-2 text-2xl font-bold text-slate-900">
@@ -664,7 +664,7 @@ export function AdminDashboardPage() {
 
         <div className="panel px-6 py-6">
           <div className="mb-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Runtime
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">Queue and Redis health</h3>
@@ -677,7 +677,7 @@ export function AdminDashboardPage() {
               >
                 <div className="flex items-center justify-between gap-4">
                   <p className="font-semibold text-slate-900">{queueName}</p>
-                  <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     waiting {counts.waiting || 0} | active {counts.active || 0} | failed {counts.failed || 0}
                   </p>
                 </div>
@@ -696,7 +696,7 @@ export function AdminDashboardPage() {
 
         <div className="panel px-6 py-6">
           <div className="mb-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Top movers
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">Best-selling fulfilled products</h3>
@@ -729,7 +729,7 @@ export function AdminDashboardPage() {
 
       <div className="panel px-6 py-6">
         <div className="mb-5">
-          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+          <p className="text-sm font-semibold text-brand-600">
             Notifications
           </p>
           <h3 className="mt-2 text-xl font-bold text-ink">Recent customer delivery updates</h3>
@@ -784,7 +784,7 @@ export function AdminDashboardPage() {
 
       <div className="panel px-6 py-6">
         <div className="mb-5">
-          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+          <p className="text-sm font-semibold text-brand-600">
             Audit trail
           </p>
           <h3 className="mt-2 text-xl font-bold text-ink">Recent recovery and admin actions</h3>
@@ -824,7 +824,7 @@ export function AdminDashboardPage() {
         <div className="panel px-6 py-6">
           <div className="mb-5 flex items-center justify-between">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+              <p className="text-sm font-semibold text-brand-600">
                 Product form
               </p>
               <h3 className="mt-2 text-xl font-bold text-ink">
@@ -894,7 +894,7 @@ export function AdminDashboardPage() {
 
         <div className="panel px-6 py-6">
           <div className="mb-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Inventory
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">Product catalog management</h3>
@@ -949,7 +949,7 @@ export function AdminDashboardPage() {
       <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
         <div className="panel px-6 py-6">
           <div className="mb-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Riders
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">Create rider accounts</h3>
@@ -1013,7 +1013,7 @@ export function AdminDashboardPage() {
 
         <div className="panel px-6 py-6">
           <div className="mb-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Dispatch board
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">Assign riders to ready orders</h3>
@@ -1086,7 +1086,7 @@ export function AdminDashboardPage() {
       <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
         <div className="panel px-6 py-6">
           <div className="mb-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Receiving
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">Receive inventory batches</h3>
@@ -1144,7 +1144,7 @@ export function AdminDashboardPage() {
 
         <div className="panel px-6 py-6">
           <div className="mb-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Inventory alerts
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">Low stock and near-expiry watch</h3>
@@ -1197,7 +1197,7 @@ export function AdminDashboardPage() {
       <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
         <div className="panel px-6 py-6">
           <div className="mb-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Staff management
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">Create picker and staff accounts</h3>
@@ -1250,7 +1250,7 @@ export function AdminDashboardPage() {
 
         <div className="panel px-6 py-6">
           <div className="mb-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Rider pool
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">Availability and active assignments</h3>
@@ -1286,7 +1286,7 @@ export function AdminDashboardPage() {
       <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
         <div className="panel px-6 py-6">
           <div className="mb-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Delivery time slots
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">Generate and monitor delivery windows</h3>
@@ -1349,7 +1349,7 @@ export function AdminDashboardPage() {
 
         <div className="panel px-6 py-6">
           <div className="mb-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Active dispatches
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">Rider assignments in progress</h3>
@@ -1453,7 +1453,7 @@ export function AdminDashboardPage() {
       <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
         <div className="panel px-6 py-6">
           <div className="mb-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Refund queue
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">Partial fulfillment adjustments</h3>
@@ -1495,7 +1495,7 @@ export function AdminDashboardPage() {
 
         <div className="panel px-6 py-6">
           <div className="mb-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Recent sales
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">Latest order activity</h3>
@@ -1521,7 +1521,7 @@ export function AdminDashboardPage() {
 
         <div className="panel px-6 py-6">
           <div className="mb-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Fulfillment
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">Update order status</h3>
@@ -1563,7 +1563,7 @@ export function AdminDashboardPage() {
       <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
         <div className="panel px-6 py-6">
           <div className="mb-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Packing
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">Pack and stage ready orders</h3>
@@ -1616,7 +1616,7 @@ export function AdminDashboardPage() {
 
         <div className="panel px-6 py-6">
           <div className="mb-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">
+            <p className="text-sm font-semibold text-brand-600">
               Staging board
             </p>
             <h3 className="mt-2 text-xl font-bold text-ink">Ready-for-dispatch handoff</h3>
@@ -1664,7 +1664,7 @@ export function AdminDashboardPage() {
 function MetricCard({ label, value, valueClassName = "text-ink" }) {
   return (
     <div className="panel px-5 py-5">
-      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">{label}</p>
+      <p className="text-xs font-semibold text-slate-400">{label}</p>
       <p className={`mt-3 text-3xl font-bold ${valueClassName}`}>{value}</p>
     </div>
   );

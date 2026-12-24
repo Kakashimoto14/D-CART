@@ -6,7 +6,7 @@ export function PageHero({ eyebrow, title, description, actions }) {
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      className="relative overflow-hidden rounded-[18px] border border-white/80 bg-white/90 p-5 shadow-panel"
+      className="relative overflow-hidden rounded-2xl border border-white/80 bg-white/90 p-5 shadow-panel"
     >
       <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-3xl">
@@ -22,17 +22,17 @@ export function PageHero({ eyebrow, title, description, actions }) {
 
 export function StatCard({ label, value, hint, tone = "default", icon: Icon }) {
   const toneClassName = {
-    default: "from-white to-brand-50/50 text-ink",
-    success: "from-white to-emerald-50 text-emerald-800",
-    warning: "from-white to-amber-50 text-amber-800",
-    danger: "from-white to-rose-50 text-rose-800"
+    default: "bg-white text-ink",
+    success: "bg-emerald-50 text-emerald-800",
+    warning: "bg-amber-50 text-amber-800",
+    danger: "bg-rose-50 text-rose-800"
   }[tone];
 
   return (
-    <div className={`rounded-[22px] border border-white/80 bg-gradient-to-br ${toneClassName} p-5 shadow-panel`}>
+    <div className={`rounded-2xl border border-white/80 ${toneClassName} p-5 shadow-panel`}>
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">{label}</p>
+          <p className="text-xs font-semibold text-slate-500">{label}</p>
           <p className="mt-3 text-3xl font-extrabold tracking-tight">{value}</p>
           {hint ? <p className="mt-2 text-sm text-slate-500">{hint}</p> : null}
         </div>
@@ -48,7 +48,7 @@ export function StatCard({ label, value, hint, tone = "default", icon: Icon }) {
 
 export function SectionCard({ title, description, action, children, className = "" }) {
   return (
-    <section className={`panel rounded-[22px] border border-white/80 p-5 sm:p-6 ${className}`}>
+    <section className={`panel rounded-2xl border border-white/80 p-5 sm:p-6 ${className}`}>
       <div className="flex flex-col gap-4 border-b border-slate-100 pb-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h2 className="text-lg font-bold text-slate-900">{title}</h2>
@@ -84,8 +84,8 @@ export function DataTable({ columns, rows, empty, renderRow }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-[20px] border border-slate-100">
-      <div className="hidden bg-slate-50/90 px-5 py-3 text-xs font-bold uppercase tracking-[0.24em] text-slate-500 md:grid md:grid-cols-[repeat(var(--cols),minmax(0,1fr))]">
+    <div className="overflow-hidden rounded-2xl border border-slate-100">
+      <div className="hidden bg-slate-50/90 px-5 py-3 text-xs font-bold text-slate-500 md:grid md:grid-cols-[repeat(var(--cols),minmax(0,1fr))]">
         {columns.map((column) => (
           <div key={column}>{column}</div>
         ))}
@@ -97,9 +97,9 @@ export function DataTable({ columns, rows, empty, renderRow }) {
 
 export function FormSection({ title, description, children }) {
   return (
-    <div className="space-y-4 rounded-[20px] border border-slate-100 bg-slate-50/70 p-5">
+    <div className="space-y-4 rounded-2xl border border-slate-100 bg-slate-50/70 p-5">
       <div>
-        <h3 className="text-sm font-bold uppercase tracking-[0.22em] text-ink">{title}</h3>
+        <h3 className="text-sm font-bold text-ink">{title}</h3>
         {description ? <p className="mt-1 text-sm text-slate-500">{description}</p> : null}
       </div>
       {children}
@@ -132,9 +132,9 @@ export function HealthMeter({ label, value, total, tone = "brand" }) {
 
 export function PlaceholderModule({ title, description }) {
   return (
-    <div className="panel rounded-[24px] border border-dashed border-brand-200 bg-[rgba(255,255,255,0.85)] p-10 text-center">
+    <div className="panel rounded-2xl border border-dashed border-brand-200 bg-[rgba(255,255,255,0.85)] p-10 text-center">
       <div className="mx-auto max-w-xl space-y-4">
-        <span className="inline-flex rounded-full bg-brand-100 px-4 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-brand-600">
+        <span className="inline-flex rounded-full bg-brand-100 px-4 py-1 text-xs font-semibold text-brand-600">
           Workspace module
         </span>
         <h2 className="text-2xl font-bold text-ink">{title}</h2>

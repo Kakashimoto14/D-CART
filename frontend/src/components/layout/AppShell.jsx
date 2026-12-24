@@ -6,8 +6,7 @@ import { adminApi } from "../../api/adminApi";
 import { BrandLogo } from "../brand/BrandLogo.jsx";
 import { useAuth } from "../../hooks/useAuth";
 import { getApiErrorMessage } from "../../utils/apiError";
-import { CustomerShell } from "./CustomerShell.jsx";
-import { adminNavigation, customerNavigation, routeTitles, staffNavigation } from "./navigation.js";
+import { adminNavigation, routeTitles, staffNavigation } from "./navigation.js";
 
 function AdminSidebar({ links, onNavigate }) {
   const location = useLocation();
@@ -51,7 +50,7 @@ function AdminSidebar({ links, onNavigate }) {
                 <span className="text-sm font-semibold">{link.label}</span>
               </span>
               {link.comingSoon ? (
-                <span className="rounded-full border border-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em]">
+                <span className="rounded-full border border-white/15 px-2 py-0.5 text-[10px] font-semibold">
                   Soon
                 </span>
               ) : null}
@@ -61,7 +60,7 @@ function AdminSidebar({ links, onNavigate }) {
       </nav>
 
       <div className="shrink-0 px-5 pb-5">
-        <div className="rounded-[18px] border border-white/10 bg-white/10 p-4 text-sm text-slate-100">
+        <div className="rounded-2xl border border-white/10 bg-white/10 p-4 text-sm text-slate-100">
           <p className="font-semibold">Admin workspace</p>
           <p className="mt-2 leading-5 text-slate-300">
             Manage catalog, inventory, orders, customers, and reports.
@@ -69,7 +68,7 @@ function AdminSidebar({ links, onNavigate }) {
           <Link
             to="/admin/analytics"
             onClick={onNavigate}
-            className="mt-3 inline-flex rounded-xl bg-brand-500 px-3 py-2 text-xs font-bold text-white transition hover:bg-brand-600"
+            className="mt-3 inline-flex rounded-xl bg-brand-500 px-3 py-2 text-xs font-bold text-ink transition hover:bg-brand-600"
           >
             View analytics
           </Link>
@@ -211,7 +210,7 @@ function AdminTopbar({ user, onOpenMenu, logout }) {
     : [];
 
   return (
-    <header className="sticky top-0 z-20 border-b border-white/70 bg-[rgba(255,246,238,0.86)] backdrop-blur-xl">
+    <header className="sticky top-0 z-20 border-b border-slate-300 bg-white">
       <div className="flex flex-col gap-3 px-4 py-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -243,7 +242,7 @@ function AdminTopbar({ user, onOpenMenu, logout }) {
               Quick action
             </button>
             {quickOpen ? (
-              <div className="absolute right-24 top-20 z-30 w-64 rounded-[20px] border border-slate-100 bg-white p-2 shadow-xl">
+              <div className="absolute right-24 top-20 z-30 w-64 rounded-2xl border border-slate-100 bg-white p-2 shadow-xl">
                 {quickActions.map((action) => (
                   <Link
                     key={action.label}
@@ -270,7 +269,7 @@ function AdminTopbar({ user, onOpenMenu, logout }) {
               ) : null}
             </button>
             {notificationsOpen ? (
-              <div className="absolute right-16 top-20 z-30 w-[min(92vw,420px)] rounded-[20px] border border-slate-100 bg-white p-3 shadow-xl">
+              <div className="absolute right-16 top-20 z-30 w-[min(92vw,420px)] rounded-2xl border border-slate-100 bg-white p-3 shadow-xl">
                 <div className="flex items-center justify-between px-2 py-2">
                   <div>
                     <p className="text-sm font-bold text-slate-900">Admin notifications</p>
@@ -339,18 +338,18 @@ function AdminTopbar({ user, onOpenMenu, logout }) {
             >
               <div>
                 <p className="text-sm font-semibold text-slate-900">{user?.name}</p>
-                <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
+                <p className="text-xs text-slate-400">
                   {user?.role === "ADMIN" ? "Store Admin" : user?.role}
                 </p>
               </div>
               <ChevronDown className="h-4 w-4 text-slate-400" />
             </button>
             {profileOpen ? (
-              <div className="absolute right-16 top-20 z-30 w-72 rounded-[20px] border border-slate-100 bg-white p-3 shadow-xl">
+              <div className="absolute right-16 top-20 z-30 w-72 rounded-2xl border border-slate-100 bg-white p-3 shadow-xl">
                 <div className="rounded-2xl bg-slate-50 p-4">
                   <p className="font-semibold text-slate-900">{user?.name}</p>
                   <p className="mt-1 text-sm text-slate-500">{user?.email}</p>
-                  <p className="mt-3 text-xs font-bold uppercase tracking-[0.22em] text-brand-600">
+                  <p className="mt-3 text-xs font-bold text-brand-600">
                     {user?.role === "ADMIN" ? "Administrator" : user?.role}
                   </p>
                 </div>
@@ -380,7 +379,7 @@ function AdminTopbar({ user, onOpenMenu, logout }) {
                 placeholder="Search workflows, products, orders, or records"
               />
               {flatSearchResults.length > 0 ? (
-                <div className="absolute left-0 right-0 top-12 z-30 max-h-80 overflow-y-auto rounded-[20px] border border-slate-100 bg-white p-2 shadow-xl">
+                <div className="absolute left-0 right-0 top-12 z-30 max-h-80 overflow-y-auto rounded-2xl border border-slate-100 bg-white p-2 shadow-xl">
                   {flatSearchResults.map((item) => (
                     <Link
                       key={`${item.group}-${item.id}`}
@@ -392,7 +391,7 @@ function AdminTopbar({ user, onOpenMenu, logout }) {
                       className="block rounded-2xl px-4 py-3 hover:bg-slate-50"
                     >
                       <p className="text-sm font-semibold text-slate-900">{item.label}</p>
-                      <p className="mt-1 text-xs uppercase tracking-[0.2em] text-slate-400">{item.group} - {item.detail}</p>
+                      <p className="mt-1 text-xs text-slate-400">{item.group} - {item.detail}</p>
                     </Link>
                   ))}
                 </div>
@@ -411,18 +410,13 @@ export function AppShell() {
 
   const links = useMemo(() => {
     if (user?.role === "ADMIN") return adminNavigation;
-    if (user?.role === "STAFF") return staffNavigation;
-    return customerNavigation;
+    return staffNavigation;
   }, [user?.role]);
 
-  if (user?.role === "CUSTOMER") {
-    return <CustomerShell user={user} logout={logout} />;
-  }
-
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,#fff6ee_0%,#fbf7f1_42%,#f7f2ec_100%)]">
+    <div className="min-h-screen bg-cream">
       <div className="flex min-h-screen">
-        <aside className="fixed inset-y-0 left-0 hidden h-screen w-[280px] shrink-0 overflow-hidden bg-[linear-gradient(180deg,#0d1b2a_0%,#111f30_58%,#2b3137_100%)] lg:block 2xl:w-[290px]">
+        <aside className="fixed inset-y-0 left-0 hidden h-screen w-[280px] shrink-0 overflow-hidden bg-ink lg:block 2xl:w-[290px]">
           <AdminSidebar links={links} />
         </aside>
 
@@ -443,7 +437,7 @@ export function AppShell() {
                 animate={{ x: 0 }}
                 exit={{ x: -320 }}
                 transition={{ type: "spring", stiffness: 320, damping: 32 }}
-                className="fixed inset-y-0 left-0 z-50 h-screen w-[min(86vw,300px)] overflow-hidden bg-[linear-gradient(180deg,#0d1b2a_0%,#111f30_58%,#2b3137_100%)] lg:hidden"
+                className="fixed inset-y-0 left-0 z-50 h-screen w-[min(86vw,300px)] overflow-hidden bg-ink lg:hidden"
               >
                 <div className="flex justify-end p-4">
                   <button

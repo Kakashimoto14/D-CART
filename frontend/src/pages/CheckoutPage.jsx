@@ -182,7 +182,7 @@ export function CheckoutPage() {
   useEffect(() => {
     if (!GOOGLE_MAPS_API_KEY) {
       setMapsStatus("manual");
-      setMapsError("Google Maps is not configured. You can still type your address and use browser location detection.");
+      setMapsError("The map is not available right now. Type your address, then tap Use my location.");
       return;
     }
 
@@ -452,26 +452,22 @@ export function CheckoutPage() {
   return (
     <form onSubmit={handleSubmit} className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
       <div className="space-y-4">
-        <div className="section-shell bg-[linear-gradient(135deg,rgba(255,255,255,0.94)_0%,rgba(255,240,234,0.96)_100%)]">
-          <p className="brand-kicker">Checkout</p>
-          <h2 className="mt-2 text-3xl font-bold text-ink">Simple guided checkout</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
-            We keep the form short, the summary visible, and the final action obvious.
-          </p>
+        <div className="section-shell bg-white">
+          <h1 className="display text-4xl text-ink sm:text-5xl">Checkout</h1>
 
-          <div className="mt-5 grid gap-3 sm:grid-cols-4">
+          <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {STEPS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setStep(item.id)}
-                className={`rounded-[22px] border px-4 py-3 text-left transition ${
+                className={`rounded-2xl border px-4 py-3 text-left transition ${
                   step === item.id
-                    ? "border-brand-200 bg-brand-50 text-brand-600"
+                    ? "border-ink bg-ink text-white"
                     : "border-slate-200 bg-white text-slate-600"
                 }`}
               >
-                <span className="block text-xs font-semibold uppercase tracking-[0.18em]">
+                <span className="block text-xs font-semibold">
                   Step {item.id}
                 </span>
                 <span className="mt-1 block text-sm font-semibold">{item.title}</span>
@@ -512,7 +508,7 @@ export function CheckoutPage() {
                 required
               />
 
-              <div className="rounded-[24px] border border-slate-200 bg-slate-50 px-4 py-4">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4">
                 <div className="flex items-center justify-between gap-4">
                   <div>
                     <p className="text-sm font-semibold text-slate-900">Location verification</p>
@@ -531,13 +527,13 @@ export function CheckoutPage() {
                 </div>
 
                 {mapsError ? (
-                  <div className="mt-3 rounded-[18px] border border-amber-200 bg-amber-50 px-3 py-3 text-sm text-amber-800">
+                  <div className="mt-3 rounded-2xl border border-amber-200 bg-amber-50 px-3 py-3 text-sm text-amber-800">
                     {mapsError}
                   </div>
                 ) : null}
 
                 {mapsStatus === "ready" && form.latitude !== null && form.longitude !== null ? (
-                  <div className="mt-4 overflow-hidden rounded-[22px] border border-slate-200 bg-white">
+                  <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white">
                     <div ref={mapRef} className="h-64 w-full" />
                     <div className="border-t border-slate-100 px-4 py-3 text-xs text-slate-500">
                       Drag the pin if the marker is not exactly on your delivery entrance.
@@ -546,13 +542,13 @@ export function CheckoutPage() {
                 ) : null}
 
                 {form.latitude !== null && form.longitude !== null ? (
-                  <div className="mt-3 rounded-[18px] border border-slate-200 bg-white px-3 py-3 text-xs text-slate-600">
+                  <div className="mt-3 rounded-2xl border border-slate-200 bg-white px-3 py-3 text-xs text-slate-600">
                     Verified pin: {Number(form.latitude).toFixed(6)}, {Number(form.longitude).toFixed(6)}
                   </div>
                 ) : null}
 
                 {geoResult?.isWithinRadius ? (
-                  <div className="mt-3 rounded-[18px] border border-emerald-200 bg-emerald-50 px-3 py-3 text-sm text-emerald-800">
+                  <div className="mt-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-3 py-3 text-sm text-emerald-800">
                     <p>
                       You are <strong>{geoResult.displayDistanceKm}km</strong> from the store.
                       Delivery fee: <strong>{currency(geoResult.deliveryFee)}</strong>
@@ -566,13 +562,13 @@ export function CheckoutPage() {
                 ) : null}
 
                 {geoResult?.decision === "OUTSIDE_RADIUS" ? (
-                  <div className="mt-3 rounded-[18px] border border-rose-200 bg-rose-50 px-3 py-3 text-sm text-rose-800">
+                  <div className="mt-3 rounded-2xl border border-rose-200 bg-rose-50 px-3 py-3 text-sm text-rose-800">
                     You are outside the delivery radius.
                   </div>
                 ) : null}
 
                 {geoResult?.decision === "UNCERTAIN" ? (
-                  <div className="mt-3 rounded-[18px] border border-amber-200 bg-amber-50 px-3 py-3 text-sm text-amber-800">
+                  <div className="mt-3 rounded-2xl border border-amber-200 bg-amber-50 px-3 py-3 text-sm text-amber-800">
                     {geoResult.reason || "Your GPS reading is too imprecise for delivery validation."}
                   </div>
                 ) : null}
@@ -607,7 +603,7 @@ export function CheckoutPage() {
             <div className="mt-5 space-y-4">
               <div className="space-y-3">
                 <p className="text-sm font-semibold text-slate-700">Delivery speed</p>
-                <label className="flex cursor-pointer items-start gap-3 rounded-[22px] border border-slate-200 px-4 py-4">
+                <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 px-4 py-4">
                   <input
                     type="radio"
                     name="deliveryType"
@@ -627,7 +623,7 @@ export function CheckoutPage() {
                     <span className="block text-sm text-slate-500">Fastest available delivery window.</span>
                   </span>
                 </label>
-                <label className="flex cursor-pointer items-start gap-3 rounded-[22px] border border-slate-200 px-4 py-4">
+                <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 px-4 py-4">
                   <input
                     type="radio"
                     name="deliveryType"
@@ -672,7 +668,7 @@ export function CheckoutPage() {
                   </select>
                 </div>
               ) : (
-                <p className="rounded-[20px] border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+                <p className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
                   No active delivery slots were returned. We&apos;ll use the earliest available option.
                 </p>
               )}
@@ -702,7 +698,7 @@ export function CheckoutPage() {
             </div>
 
             <div className="mt-5 space-y-3">
-              <label className="flex cursor-pointer items-start gap-3 rounded-[22px] border border-slate-200 px-4 py-4">
+              <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 px-4 py-4">
                 <input
                   type="radio"
                   name="paymentMethod"
@@ -721,7 +717,7 @@ export function CheckoutPage() {
                 </span>
               </label>
 
-              <label className="flex cursor-pointer items-start gap-3 rounded-[22px] border border-slate-200 px-4 py-4">
+              <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 px-4 py-4">
                 <input
                   type="radio"
                   name="paymentMethod"
@@ -764,7 +760,7 @@ export function CheckoutPage() {
               </div>
             </div>
 
-            <div className="mt-5 space-y-3 rounded-[24px] border border-slate-100 bg-slate-50 px-4 py-4 text-sm">
+            <div className="mt-5 space-y-3 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-4 text-sm">
               <div className="flex items-center justify-between">
                 <span className="text-slate-500">Customer</span>
                 <span className="font-semibold text-slate-900">{user?.name}</span>
